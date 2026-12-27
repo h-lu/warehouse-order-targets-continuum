@@ -1,0 +1,345 @@
+\section{Value functions and invariant laws}\label[appendix]{sec:values}
+
+We prove \cref{lem:value} and the equation with \(p=a\) in
+\cref{lem:fixed}. Throughout this appendix \(0<h\le H_{\min}\).
+The shifted cost \(C\) in \eqref{eq:shift} is nonnegative. For
+\(\gamma=\min(h,\min_i P_i)>0\) and \(K=\gamma\sum_i U_i\)
+we have on the reduced domain
+\begin{equation}\label{eq:growth}
+     C+K\ge\gamma\left(W+\sum_i v_i\right)\ge\gamma|b_0|.
+\end{equation}
+Indeed \(G_i(U_i-v_i)\ge P_i(v_i-U_i)^+\).
+The upper bound \(C\le C_{\rm ref}+\sum_i(P_i+h)v_i+h|b_0|\)
+also follows from \eqref{eq:cost}.
+
+\subsection{Discounted values and local bounds}\label{sec:span}
+
+Write \(V_\beta\) for the minimum discounted sum of \(C\), using
+weights \(\beta^t\), \(1/2\le\beta<1\). We first justify this
+minimum, then bound \(V_\beta-m_\beta\), where
+\(m_\beta=\inf_s V_\beta(s)\) on reduced states.
+
+In a finite horizon we may impose \(p\ge\min(b_{L-1},-LA)\).
+Otherwise we defer the excess order by one period, retaining the
+dispatches. The new \(b_0\) at the original receipt is nonpositive
+by \eqref{eq:receipt}, so every old split is still feasible.
+The holding cost then falls strictly, and the states agree after
+the replacement arrives. If an order would have no effect within
+the horizon it can be omitted. We impose the bound successively,
+leaving later orders unrestricted at each step. Thus it does
+not change any finite-horizon value. The resulting action sets
+are compact and vary continuously. For the splits this follows
+by clipping to the new caps and then filling any shortfall in
+the required total, possible since \(\sum_i r_i\ge b_0\).
+Finite-horizon values are continuous by induction since demand
+is bounded. Conditioning through each decision gives the same
+minimum over policies with arbitrary memory and independent
+randomization.
+
+The finite discounted values increase to a finite lower
+semicontinuous limit since doing nothing costs at most linearly
+in the date. At a fixed state take a converging subsequence
+of minimizing first actions. For each fixed shorter continuation,
+continuity gives a lower bound on the limit by the first cost plus
+that discounted continuation at the limiting action. Monotone
+convergence gives the same bound with the limiting value.
+Testing any fixed reduced action in the finite-horizon recursion
+gives the reverse inequality, even without the auxiliary lower
+bound on \(p\). We can choose a minimizing action measurably
+within the bound. On a bounded set of states, use a common compact
+action box, assigning infinite cost off the closed restricted graph.
+The minimum on any closed subbox is lower semicontinuous by
+compactness and Fatou's lemma. Repeated
+subdivision and choice of the first closed subbox attaining the
+minimum give a measurable selector. Iteration and nonnegativity
+bound its discounted cost above by the limit. Each finite-horizon
+value bounds every infinite-horizon cost below. Thus the limit is
+\(V_\beta\) both with and without the auxiliary bound, and
+\begin{equation}\label{eq:discount}
+ V_\beta(s)=\min_{\bv,p}\{C+\beta\E V_\beta(s')\}
+\end{equation}
+over all reduced actions in \eqref{eq:constraints}.
+
+For convexity use the original reduced graph \eqref{eq:constraints}
+with \(\br,\bv\ge0\). Simulate optimal plans from two states on
+common demands. From a convex combination of the starts, take
+the same convex combination of the two simulated actions at
+every date. This choice uses only observed history. By the linear
+constraints and the affine update \eqref{eq:update} it is feasible
+and preserves the combination of states. Convexity of
+\eqref{eq:cost} then gives convexity of \(V_\beta\).
+At fixed \(\bb\) it is nonincreasing in each \(r_i\) since only
+the first caps change.
+
+Starting at \(\br=0,\ \bb=0\), we can always take \(p=0\) and
+\(\sum_i v_i=b_0^+\) with \(0\le b_0\le LA\). Let \(\Gamma\)
+bound the cost of such actions on that range. Then
+\((1-\beta)m_\beta\le\Gamma\). We show
+\begin{equation}\label{eq:span}
+ S_R=\sup_{\norm{\bb}_\infty\le R}(V_\beta(s)-m_\beta)
+                  \le J_R<\infty
+\end{equation}
+with \(J_R\) independent of the discount and with no bound on \(\br\).
+
+Choose a state \(s^*\) within one unit of the infimum and a minimizing
+first action. Replace \(\br^*\) by its chosen \(\bv^*\), keeping
+\(\bb^*\) fixed. This preserves feasibility of the action and its
+cost and successor. The first cost is at most \(1+\Gamma\), so
+\(\sum r_i^*\) is bounded by \eqref{eq:growth}.
+At each \(0\le j<L\), \(b_{0,j}=b_j^*+X_j\) in distribution.
+Dropping earlier costs and bounding the value at \(j+1\) below
+by \(m_\beta\) gives
+\[
+ \beta^j\{\gamma(|b_j^*|-LA)-K\}
+       \le 1+(1-\beta^{j+1})m_\beta\le 1+(j+1)\Gamma .
+\]
+Choose \(R\) large enough to bound \(\sum_i r_i^*\) and
+\(\norm{\bb^*}_\infty+2LA\) uniformly. A bound for such \(R\)
+suffices for every smaller radius.
+
+In the supremum in \eqref{eq:span} we can restrict to
+\(\sum_i r_i=b_0^+\le R\) by monotonicity, so \(S_R<\infty\)
+at each discount. Make no orders or shipments until the first
+successful disjoint block in which each store has cumulative
+demand at least \(2R\). A sufficiently long block succeeds with
+positive probability. Then \(\br\ge2R\one\) and \(b_{L-1}\ge R\).
+Order to \(p=b_0^*\) and on the next \(L-1\) dates order the
+quantities \(b_{j-1}^*-b_j^*\), \(1\le j<L\), in that order.
+Withhold dispatches until the first receipt. Counting time and
+cumulative demand from the first order, \(p_j=b_j^*+X_j\) for
+\(0\le j<L\). At receipt the warehouse coordinates are therefore
+\(\bb^*+\delta\one\), \(\delta=X_L\le LA\), and all retail
+deficits are still at least \(2R\).
+By monotonicity we can bound the new value from above at the
+state with these same warehouse coordinates and retailer deficits
+\(\br^*+\delta\one\). This state lies between \(s^*\) and
+\((\br^*+2LA\one,\bb^*+2LA\one)\), with weight at most
+\(1/2\) on the latter. Convexity bounds the continuation by
+\(m_\beta+1+S_R/2\). The undiscounted cost before this receipt
+has expectation bounded by a constant \(K_R\), since the wait has
+a geometric tail in blocks and period costs grow at most linearly.
+Dropping the discount gives \(S_R\le K_R+1+S_R/2\).
+This proves \eqref{eq:span}.
+
+For an optimal first order with \(p>0\), compare with setting
+\(p=0\) on dates \(0,\ldots,L\), copying all earlier dispatches
+through \(L-1\). This is feasible as the original \(b_{L-1}>0\).
+At \(L\) choose total \(b_0^+\). The new cost there is at most
+\(\Gamma\), and at \(L+1\) all warehouse coordinates lie in
+\([0,LA]\). Comparing at date \(L\) gives
+\[
+ \gamma p-K+\beta m_\beta
+            \le\Gamma+\beta(m_\beta+J_{LA}).
+\]
+The lower bound on \(p\) follows by the same strict deferral
+as for finite horizons. For bounded \(\bb\), the optimal first
+cost is at most \(\Gamma+J_R\) by \eqref{eq:span}.
+Together these estimates give \eqref{eq:bounds} under discount.
+In particular all discounted minimizing trajectories from bounded
+starts stay in a common bounded set. An initial warehouse coordinate
+can increase by at most \(LA\) before it disappears. Later coordinates
+are bounded above by \(\bar p+LA\) and below by the smaller of the
+initial last coordinate and \(-LA\). The split bound now applies.
+
+\subsection{Continuity at empty stocks and the average equation}\label{sec:lip}
+
+The next comparison works on the boundary of the feasible state
+space, where convexity alone would give insufficient control.
+Simulate a discounted minimizing reference plan from a bounded set
+of starts. At a nearby start, denoted by hats, choose
+\(\widehat p=\min(p,\widehat b_{L-1})\) and first clip \(v_i\)
+to \(\widehat r_i\). Increase these clipped components only as
+needed to attain total at least \(\widehat b_0\).
+Let \(\delta_b\) be the initial sup norm difference of warehouse
+coordinates, \(\delta_i=(r_{i,0}-\widehat r_{i,0})^+\), all at
+most one. By \eqref{eq:update},
+\begin{align*}
+ (b'_{L-1}-\widehat b'_{L-1})^+
+       &\le ((b_{L-1}-\widehat b_{L-1})^+-q)^+,\\
+ (r_i'-\widehat r_i')^+
+       &\le ((r_i-\widehat r_i)^+-\sigma_i)^+ .
+\end{align*}
+The warehouse difference stays within \(\delta_b\). The total cut
+from \(\bv\) is at most \(\sum_i\delta_i\) and the total increase
+from the clipped vector at most \(\delta_b+\sum_i\delta_i\).
+The Lipschitz losses in \eqref{eq:cost} give a per-period cost
+difference bounded by a constant times
+\(\delta_b+\sum_i\delta_i\).
+
+Once cumulative reference orders and shipments to each store
+have all reached one, the last coordinates agree and all reference
+splits meet the individual caps. Within \(L\) more shifts the
+warehouse coordinates agree, and the next split gives identical
+successors. The expected time to agreement is uniformly bounded.
+Over any block, the cumulative orders equal total demand plus the
+change of \(E\), and shipments to \(i\) equal demand there plus
+the change of \(x_i\). The changes are uniformly bounded by the
+trajectory bounds. Hence each sufficiently long disjoint block
+has a fixed positive probability of supplying the needed cumulative
+quantities. Summation and interchange of the starts prove a uniform
+Lipschitz estimate, extended to a whole bounded convex set by
+subdivision.
+
+Now take a sequence \(\beta\uparrow1\) along which
+\((1-\beta)m_\beta\to g_0\) and \(V_\beta-m_\beta\to V\)
+locally uniformly, by compactness on increasing bounded sets.
+The uniform bounds in \cref{lem:value} for \(h\) in any compact
+subinterval of \((0,H_{\min})\) follow from these estimates,
+since \(\gamma\) in \eqref{eq:growth} is bounded away from zero,
+the \(U_i\) are bounded and the demand laws are fixed.
+Subtract \(m_\beta\) from both sides of \eqref{eq:discount}.
+Testing any fixed action and taking limits along convergent
+subsequences of minimizing actions give \eqref{eq:bellman} with
+\(g_0\) in place of \(g\). Successors stay in bounded sets in each
+comparison. A minimizing selector with \eqref{eq:bounds} exists
+by the same box subdivision.
+
+To obtain \eqref{eq:bounds} for every minimizer, follow any
+minimizing first action by this selector. If \(p>0\), repeat
+the comparison with \(p=0\) through date \(L\) in \cref{sec:span}
+to bound \(p\) from above. By \eqref{eq:span} and local uniform
+convergence, the alternative has \(0\le V\le J_{LA}\) at \(L+1\).
+For the lower bound on \(p\), deferral gives the same terminal
+state at the replacement receipt. Finally, the first cost is at
+most \(g_0+V(s)\) since \(V\ge0\), so \eqref{eq:growth} bounds
+\(\sum_i v_i\) for bounded \(\bb\).
+
+The expected cost over \(T\) decisions of a minimizing selector
+is \(Tg_0+V(s)-\E V(s_T)\), with bounded terminal expectation
+from each reduced start. A general physical start can first wait
+without orders or dispatches until all old receipts are in,
+\(\br\ge0\) and \(b_{L-1}\ge0\). Then take \(p=0\) for \(L+1\)
+dates, leaving total \(b_0^+\) each time. At the end both \(\bb\)
+and \(\br\) are bounded independently of the wait.
+The wait has a geometric tail in blocks and the total expected
+entry cost is finite. This yields \(g\le g_0\).
+
+\subsection{Occupation measures and the reverse inequality}\label{sec:occupation}
+
+A bound on one period's cost does not bound the current supplier
+order. We retain a full receipt window inside each horizon.
+For a fixed physical start and policies \(\pi\) that may vary
+with \(T\), take \(H=T-\ell\) and use the comparison policies
+\(\widetilde\pi\) in \eqref{eq:clip}. By \eqref{eq:sandwich},
+\[
+ M_H(\widetilde\pi)\le M_H(\pi)\le N_T(\pi).
+\]
+For policies already in the reduced model use the shifted horizon
+\(H\) directly, allowing the policy and even the law of the random
+reduced start to vary with \(H\).
+
+In either case take \(H\to\infty\) along a sequence on which the
+resulting expected shifted costs \(M_H/H\) are bounded. Define
+the expected occupation measure
+\[
+ \Pi_H=\frac1{H-1-L}\sum_{t=1}^{H-1-L}
+                   \operatorname{Law}(s_t,\bv_t,p_t).
+\]
+For a physical start the laws here are those of \(\widetilde\pi\),
+including dates before entry. By \eqref{eq:shift} and
+\eqref{eq:physical}, for a constant \(K_1\),
+\begin{align*}
+ \sum_i|y_{i,t}|+W_t&\le K_1(1+C_t),&
+ \sum_i|x_{i,t}|&\le\sum_i|y_{i,t-1}|+A,\\
+ w_t&=W_t+\sum_i(y_{i,t}-x_{i,t}),&
+ a^w_{j,t}&\le w_{t+j},\qquad q_t\le w_{t+L}.
+\end{align*}
+All costs used to bound these quantities lie within the horizon.
+By \eqref{eq:deficit} the first moments of \(\Pi_H\) are uniformly
+bounded without an initial moment estimate.
+
+Along a subsequence attaining \(\liminf M_H/H\), tightness
+gives a further weakly convergent subsequence with limit \(\mu\)
+of finite first moment. The reduced graph is closed, and the
+expected fraction of dates before entry tends to zero by
+\eqref{eq:clip} and the uniform entry bound. Thus \(\mu\) is
+supported on this graph. For any bounded continuous state test
+function \(F\) on the ambient space, \(\E F(s')\) in
+\eqref{eq:update} is continuous in the state and action. Fresh
+demands and telescoping give
+\[
+ \left|\int(\E F(s')-F(s))\,d\Pi_H\right|
+                  \le\frac{2\|F\|_\infty}{H-1-L}.
+\]
+Hence \(\mu\) is invariant. Since \(C\) is continuous and
+nonnegative on the closed physical graph,
+\[
+ g_\mu=\int C\,d\mu
+ \le\liminf\int C\,d\Pi_H
+ \le\liminf\frac{M_H}{H-1-L}=\liminf\frac{M_H}{H},
+\]
+where the integrals use the chosen subsequence. In the physical
+case this gives \(g_\mu\le c\) when \(N_T(\pi)/T\to c<\infty\).
+
+Now let \(\mu\) be any reduced invariant law of finite first
+moment. Its cost \(g_\mu\) is finite by the linear upper bound
+following \eqref{eq:growth}. Use its stationary conditional action
+kernel. The discounted value is
+integrable by comparison with the stationary cost
+\(g_\mu/(1-\beta)\). Integrating the nonnegative optimality
+gap in \eqref{eq:discount} gives
+\begin{equation}\label{eq:slack}
+ \int(C+\beta\E V_\beta(s')-V_\beta(s))\,d\mu
+      =g_\mu-(1-\beta)\int V_\beta\,d\mu
+      \le g_\mu-(1-\beta)m_\beta .
+\end{equation}
+Letting \(\beta\uparrow1\) along the sequence in \cref{sec:lip}
+gives \(g_\mu\ge g_0\). Applying the occupation argument along
+any finite lower limit of physical costs per date yields
+\(g\ge g_0\). Thus \(g=g_0\) for every finite physical start.
+In the reduced case we likewise have \(\liminf M_H/H\ge g\),
+including for the varying random starts and policies above.
+
+For a minimizing selector from a fixed reduced state the expected
+shifted average tends to \(g\) by \cref{sec:lip}. A weak
+subsequential limit of its expected occupation measures therefore
+has cost \(g\). Finally, for any invariant law of finite first
+moment and cost \(g\), the integrand of \eqref{eq:slack} converges
+pointwise along the same discount sequence to
+\(C+\E V(s')-g-V(s)\), by local uniform convergence and bounded
+demand. Fatou's lemma gives zero gap almost surely in
+\eqref{eq:bellman}.
+This proves \cref{lem:value} without requiring integrability of
+\(V\) under an unknown minimizing law.
+
+\subsection{Keeping the order coordinate fixed}\label{sec:fixedvalue}
+
+For \(-LA<a<0\), restrict \(p=a\) on the reduced domain
+\[
+ \mathcal X_a=\{s:b_{L-1}\ge a,\ b_j\le(L-j)A,\ 0\le j<L\}.
+\]
+This domain is invariant by \eqref{eq:update}, since
+\(a\le b'_{L-1}=a+D\le A\) and
+\(b'_j=b_{j+1}+D\le(L-j)A\) for \(j<L-1\).
+Write \(V_\beta^a\) for the discounted value there. The argument
+in \cref{sec:span} gives finite-horizon minima and then
+\eqref{eq:discount} with \(p=a\) and \(V_\beta^a\) in place of
+\(V_\beta\). The value is again convex. Every minimizing split
+satisfies \(v_i\le LA\). Indeed clipping all future splits at
+\(LA\) still meets each total lower bound since \(b_0\le LA\).
+The next individual caps are respected because
+\[
+ \min(v_i',LA)\le\min(v_i,LA)+D_i .
+\]
+Any strict clipping at the first date reduces the cost strictly.
+In particular \(V_\beta^a\) is unchanged by replacing each
+\(r_i\) by \(\min(r_i,LA)\) since these are just the first caps.
+
+The comparison in \cref{sec:lip} uses \(p=\widehat p=a\) here.
+Warehouse coordinates agree after \(L\) dates, and reference
+states after one date are bounded by clipping. Thus the same
+argument gives uniform Lipschitz bounds on the compact set with
+\(r_i\le LA\). By clipping, the oscillation is uniformly bounded
+on all of \(\mathcal X_a\). Taking discounted limits after subtracting
+the infimum gives a bounded nonnegative convex Lipschitz function
+\(V_a\) and the equation \eqref{eq:fixed}. The normalized infima
+are bounded since a policy leaving total \(b_0^+\) incurs bounded
+cost throughout. Every minimizer in \eqref{eq:fixed} still has \(v_i\le LA\).
+Clipping a larger component strictly improves the first cost while
+the next capped state, on which the value depends, is unchanged.
+Iteration with bounded terminal value proves
+attainment of \(g_a\) and a lower bound \(g_a\) for the lower
+average of every policy with \(p=a\) on this domain. In particular
+every invariant law on it with \(p=a\) almost surely has cost
+at least \(g_a\).
+This proves \cref{lem:fixed}.

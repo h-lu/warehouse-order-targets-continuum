@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Haibo Lu},pdftitle={From one warehouse order target to a continuum}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathbf D}
+\newcommand{\A}{\mathbf A}
+\newcommand{\br}{\mathbf r}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\bl}{\mathbf l}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\step}[2]{\par\noindent\textbf{Step #1. #2.}\enspace}
+\newcommand{\partproof}[1]{\par\noindent\textup{(#1)}\enspace}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\numberwithin{equation}{section}
+\title{From one warehouse order target to a continuum}
+\author{Haibo Lu\\\normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{introduction}
+\input{model}
+\input{balance}
+\input{feedback}
+\input{receipts}
+\input{support}
+\input{lower}
+\input{upper}
+\appendix
+\input{values}
+
+\section*{Disclosure of AI use}
+\begingroup
+\raggedright
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+\par\endgroup
+
+\input{references}
+\end{document}

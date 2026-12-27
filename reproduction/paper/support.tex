@@ -1,0 +1,119 @@
+\section{Variation on dates with positive orders}\label{sec:support}
+
+\Cref{prop:nonconstant} still allows \(p\) to vary only on dates
+with \(q=0\), when \(p=b_{L-1}\). We locate variation while the
+order is bounded away from zero. We will also need a positive order
+at an earlier date to control competing policies that skip.
+
+Choose the right-hand neighborhood of \(h_L\) small enough for
+\cref{lem:reset,prop:nonconstant}, with \(\delta<A-d\).
+On \(\B_\delta\) let \(p(s),q(s)\) denote the minimizing order
+coordinate and quantity. Write \(T(s,\bu)\) for the successor
+with demand \(\bu\) and \(T^k(s,\omega)\) for iteration over
+a word \(\omega\) of length \(k\). These maps are continuous.
+
+\begin{lemma}\label[lemma]{lem:word}
+There are \(k\ge1\), \(\kappa_0>0\) and a closed rectangle of
+interior demand words of length \(m+k\), with positive side
+lengths, having the following properties for every start in
+\(\B_\delta\). The first \(m\) demands give a common state for
+that prefix. The orders just after this prefix and after the whole
+word are at least \(\kappa_0\). Write \(x\in[\alpha,\beta]\)
+for one scalar demand among the last \(k\) dates and \(y\in Y\)
+for all remaining coordinates. The final order coordinate
+\(P(x,y)\) is independent of the start. For every \(y\) its values
+at \(\alpha,\beta\) straddle the same interval \(I\) of positive
+length.
+\end{lemma}
+
+\begin{proof}
+Fix a word of length \(m\) in \(\mathcal U^m\) as in
+\cref{lem:reset}, with common final state \(s_0\).
+For some \(k\ge1\) the function \(p(T^k(s_0,\omega))\) must
+fail to be locally constant somewhere on the relatively open set
+of words with a positive final order. To prove this, suppose
+instead that local constancy holds for every \(k\).
+
+For a state \(s\) reachable from \(s_0\) put
+\(f(s)=p(T(s,\A))\). The order at \(T(s,\A)\) is positive, since
+by \eqref{eq:near}, \eqref{eq:bounds} and \eqref{eq:box}
+\[
+ f(s)\le a_0+\delta<-LA+A\le p(s)+A .
+\]
+Along the segment from \(\A\) to any other demand vector
+\(\bu\) in the support, the bound \(b'_{L-1}\) in \eqref{eq:update}
+decreases strictly from \(p(s)+A\) to \(p(s)+\sum_i u_i\).
+By our assumption the next coordinate is constant on each connected
+component of the segment where the next order is positive.
+On the component containing \(\A\) its value is \(f(s)\).
+At the first zero order, if any, the bound equals \(f(s)\)
+by continuity. On any later component of positive orders the
+constant coordinate would equal the bound at its left endpoint
+and exceed it thereafter, violating \eqref{eq:constraints}. Hence
+\begin{equation}\label{eq:segment}
+ p(T(s,\bu))=\min\{f(s),p(s)+\textstyle\sum_i u_i\}.
+\end{equation}
+
+For each \(j\), \(f(T^j(s_0,\omega))\) is locally constant on the
+entire product of \(j\) demand supports by appending \(\A\).
+The product is connected, so the function is constant. For all
+\(j\ge m\) this constant is \(a=f(s_0)\), by ending the word
+with the prefix giving \(s_0\). Thus \eqref{eq:segment} gives the
+fixed base-stock rule with level \(U-a\) after a bounded time.
+Since total demand accumulates without bound, eventually
+\(p=a\) forever almost surely. The expected fraction of dates
+with \(p\ne a\) therefore tends to zero. By \cref{sec:occupation},
+a subsequence of expected occupation measures for this minimizing
+plan converges weakly to a minimizing invariant law. The open set
+\(\{p\ne a\}\) has zero mass in the limit, contradicting
+\cref{prop:nonconstant}.
+
+We can therefore choose a small box of words with final order
+bounded away from zero and nonconstant final \(p\). By continuity
+the restriction to its interior remains nonconstant. Join two
+interior points with different values by changing one scalar
+coordinate at a time. Some segment has different endpoint values.
+Take a closed interval \(I\) strictly between these values.
+Continuity permits a closed rectangle of positive widths about
+the other coordinates and about the initial prefix, within
+\(\mathcal U^m\) for that prefix. The two endpoint values still
+straddle \(I\) and both orders stay bounded below by a common
+\(\kappa_0>0\). The common-state property in \cref{lem:reset}
+gives independence of the start.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:transition}]
+The single-target assertion follows from \cref{prop:balance},
+and existence, uniqueness and continuity from
+\cref{lem:value,lem:reset}. In the minimizing stationary process
+every neighborhood of any point of \(I\) is visited by \(p\)
+with positive probability jointly with \(q>0\).
+Indeed \cref{lem:word} gives such a demand word by continuity
+in \(x\), and the product law gives positive probability to
+each relative neighborhood. Thus, by \cref{def:law},
+\[
+       U-I=\{U-u:u\in I\}\subseteq\operatorname{supp}\Lambda_{\mu_*}.
+\]
+
+Fix \(J\ge1\) and a finite physical start \(\xi\).
+The policy at level \(U-a_0\) used in \eqref{eq:localize} gives
+\(g_J(\xi)\le R_h(a_0)<\infty\). Choose lists and policies
+\(\pi_k\) as in \cref{def:list} with upper averages approaching
+\(g_J(\xi)\). By the definition of the upper limit we may choose
+\(T_k\ge k\) with \(N_{T_k}^{\pi_k}(\xi)/T_k\) within \(1/k\)
+of the corresponding upper average.
+
+Express the levels in \(p\) coordinates and pad shorter lists to
+length \(J\). Take a subsequence converging in
+\([-\infty,\infty]^J\). By \cref{lem:value} a further subsequence
+of the expected occupation measures after \eqref{eq:clip} converges
+weakly to a reduced invariant law \(\mu\) of finite first moment,
+with \(g\le g_\mu\le g_J(\xi)\).
+Clipping preserves \(p,q\). Every support point of \(\mu\) with
+\(q>0\) has \(p\) among the finite limiting levels. Otherwise
+a bounded open neighborhood with \(q\) bounded away from zero
+and \(p\) separated from these levels would eventually have zero
+mass, contradicting weak convergence. If \(g_J(\xi)=g\), uniqueness
+would give \(\mu=\mu_*\), whose positive-order target measure
+cannot be supported on a finite set.
+\end{proof}

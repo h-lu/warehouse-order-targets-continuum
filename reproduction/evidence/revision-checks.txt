@@ -1,0 +1,32 @@
+[Physical and shifted costs]
+dates 288
+entries from initial excess 12
+equal shifted costs 144
+higher initial physical charges 24
+paths 24
+reduced dates 252
+strict shifted decreases 144
+
+[Convex combinations of feasible plans]
+dates 81
+initial failures of the auxiliary bound 9
+paths 9
+
+[Generated successors and slack]
+T <= b 192
+T > b 128
+generated successors 9234
+nonpositive totals 7909
+one small cap at positive b 150
+slack with an actual cut 43
+small positive totals 407
+strict fits for large b 918
+
+[Midpoint, deferral and restoration]
+large deficit difference 128
+pairs 162
+positive cuts 56
+positive deferrals 128
+restored terminal states 162
+small deficit difference 34
+

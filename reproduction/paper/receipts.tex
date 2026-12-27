@@ -1,0 +1,450 @@
+\section{Ruling out a constant order coordinate}\label{sec:receipts}
+
+For \(h\) just above \(h_L\), suppose a minimizing invariant law
+of finite first moment in the reduced model has \(p=a\) almost surely. This fixes
+the coordinate on all dates, whereas a one-level list fixes it
+only on positive orders. The quantities still vary, since
+\(q_t=D(t-1)\) for \(t\ge1\) by \eqref{eq:update}.
+We will compare the marginal costs of a receipt following two
+histories, allowing optimal dispatches under \(p=a\).
+
+\subsection{Locating the constant and perturbing an order}\label{sec:neutral}
+
+For an upper bound on \(g\), use the policy in Step~2 of the
+proof of \cref{prop:balance} with \(a_0\) in place of \(a_h\).
+Its level \(U-a_0\) gives \(p=\min(b_{L-1},a_0)\). From the
+first receipt specified in that step, the static split
+\(\bl^0_h(b_0)\) fits by \eqref{eq:fit}, giving average cost
+\(R_h(a_0)\).
+Applying \eqref{eq:regret} in the proposed stationary regime gives
+\begin{equation}\label{eq:localize}
+                 R_h(a_h)\le R_h(a)\le g\le R_h(a_0).
+\end{equation}
+As \(h\downarrow h_L\), every such \(a\) tends
+to \(a_0\). The functions \(R_h\) are continuous in \((h,a)\)
+and uniformly coercive nearby by \eqref{eq:scalar}, and
+\(R_{h_L}\) has its unique minimum at \(a_0\).
+Since \(R_h'(a_0)<0\) for \(h>h_L\), we need consider only
+\[
+             a=a_0+e,\qquad e\ge0\ \text{small},\qquad -LA<a<0 .
+\]
+
+For a fixed \(a\) in this range, write \(\mathcal X_a\) for
+the reduced states with \(b_{L-1}\ge a\) and
+\(b_j\le(L-j)A\) for \(0\le j<L\). This is an invariant
+domain under \(p=a\). After \(L\) decisions with this coordinate
+each \(b_j\) is at most \(a+(L-j)A\), strictly below its upper bound.
+Hence the proposed invariant law is supported on \(\mathcal X_a\).
+
+\begin{lemma}\label[lemma]{lem:fixed}
+On \(\mathcal X_a\) there are a constant \(g_a\) and a bounded
+convex Lipschitz function \(V_a\) satisfying
+\begin{equation}\label{eq:fixed}
+       g_a+V_a(s)=\min_{\bv}\{C+\E V_a(s')\},\qquad p=a .
+\end{equation}
+Minimizing selectors exist and attain \(g_a\) from each such
+state. Each minimizing split has \(v_i\le LA\).
+\end{lemma}
+
+The proof is in \cref{sec:fixedvalue}. In particular \(g_a\ge g\).
+Under the proposed invariant law, integrating the optimality
+inequality in \eqref{eq:fixed} cancels the bounded value terms
+and gives \(g_a\le g\). Write \(b=b_0\) and
+\(\bz=(b_1,\ldots,b_{L-1})\), empty for \(L=1\). To separate
+the cost of a change in supply from the linear holding cost, set
+\begin{align}
+ J_{\bz}(\bv)&=\sum_i\phi_i(v_i)
+           +\E V_a(\bv+\D,(\bz,a)+D\one),\label{eq:J}\\
+ W_{\bz}(\br,b)&=\min_{\substack{0\le\bv\le\br\\\sum v_i\ge b}}
+                                J_{\bz}(\bv).\label{eq:W}
+\end{align}
+For feasible arguments \eqref{eq:fixed} becomes
+\(V_a=C_{\rm ref}-g_a-hb+W_{\bz}(\br,b)\). Here \(W_{\bz}\) is a
+value function, distinct from the warehouse residual \(W\).
+The argument of \(V_a\) in \eqref{eq:J} is feasible for all
+the splits in \eqref{eq:W}.
+
+When \(g_a=g\), we can find states where \(p=a\) together
+with any split minimizing \eqref{eq:fixed} also minimizes
+\eqref{eq:bellman}. A positive first order then allows changes
+in both directions.
+
+\begin{lemma}\label[lemma]{lem:neutral}
+If \(g_a=g\), there is a nonempty closed set \(\mathcal Z\)
+in \(\mathcal X_a\) preserved by every minimizing split for
+\eqref{eq:fixed} and every demand in the support. Starting
+there with \(b_{L-1}>a\), use \(p=a\) and minimizing splits.
+At the receipt at date \(L\),
+\begin{equation}\label{eq:neutral}
+ \E\,\partial_b^- W_{\bz_L}(\br_L,b_{0,L})
+      \ \le\ h\ \le\
+ \E\,\partial_b^+ W_{\bz_L}(\br_L,b_{0,L}),
+\end{equation}
+where \(\partial_b^-\) and \(\partial_b^+\) denote left and right
+derivatives with the retail caps and the tail fixed.
+\end{lemma}
+
+\begin{proof}
+For \(p=a\) and a minimizing split in \eqref{eq:fixed}, we have
+\[
+ g+V(s)\le C+\E V(s'),\qquad
+ g_a+V_a(s)=C+\E V_a(s')
+\]
+by \eqref{eq:bellman} and \eqref{eq:fixed}. Since \(g_a=g\),
+\(\Delta=V-V_a\) satisfies \(\Delta(s)\le\E\Delta(s')\).
+All such successors lie in a common compact subset of
+\(\mathcal X_a\) by \cref{lem:fixed}. Hence \(\Delta\) attains
+a maximum on \(\mathcal X_a\). On its maximum set \(\mathcal Z\)
+each of these actions also minimizes \eqref{eq:bellman}, and its
+successors stay in \(\mathcal Z\) almost surely. Continuity in
+demand gives the inclusion on the entire support.
+
+Perturb just the first order coordinate to \(a+\epsilon\),
+where \(|\epsilon|<\min(b_{L-1}-a,-a)\). At date one only
+the last warehouse coordinate changes. Write \(s_1^u\) for the
+state with that coordinate shifted by \(u\). The perturbed order
+leads to \(s_1^\epsilon\). Only for the comparison with \(V_a\)
+do we truncate the shift to \(u=\max(\epsilon,-D(0))\), so
+\(s_1^u\in\mathcal X_a\). Then
+\begin{align*}
+ 0&\le \E[V(s_1^\epsilon)-V(s_1)]\\
+  &\le \E[V_a(s_1^u)-V_a(s_1)]+o(|\epsilon|).
+\end{align*}
+The first inequality is unrestricted optimality. The second uses
+maximality of \(\Delta(s_1)\) and local Lipschitz continuity of
+\(V\). The truncation error is at most a constant times
+\(|\epsilon|\Prob(D(0)<|\epsilon|)=o(|\epsilon|)\).
+
+Through dates \(1,\ldots,L-1\) we can copy the nominal splits
+and \(p=a\) from \(s_1\) to \(s_1^u\). The changed coordinate
+shifts towards the front without affecting dispatch feasibility
+or cost. The choice \(p=a\) remains feasible by the truncation.
+Iterating \eqref{eq:fixed} therefore gives
+\[
+ 0\le\E[V_a(\br_L,\bb_L+u\mathbf e_0)-V_a(s_L)]+o(|\epsilon|),
+\]
+where \(\mathbf e_0\) is the first coordinate vector.
+At receipt \(b_{0,L}\le a+LA<LA\) and \(b_{0,L}\) exceeds the
+next coordinate (or \(a\)
+when \(L=1\)) by \(D(0)>0\) almost surely. Also
+\(\sum_i r_{i,L}-b_{0,L}\ge b_{L-1}-a>0\) since the first
+order has arrived. The partial derivatives from both sides
+thus exist by convexity. Since \(u/\epsilon\to1\) almost surely,
+the Lipschitz bound on \(V_a\) allows passage to each derivative
+in expectation. Dividing by \(\epsilon\) of either sign gives
+\(\E\partial_b^-V_a(s_L)\le0\le\E\partial_b^+V_a(s_L)\).
+Since \(V_a=C_{\rm ref}-g_a-hb+W_{\bz}(\br,b)\) by
+\eqref{eq:fixed}--\eqref{eq:W}, this is \eqref{eq:neutral}.
+\end{proof}
+
+\subsection{How individual caps affect the continuation}\label{sec:singlecap}
+
+The tail held fixed in \eqref{eq:neutral} records the effect
+of past demands under \(p=a\). We call a tail
+\(\bz_t=(z_{1,t},\ldots,z_{L-1,t})\) \emph{generated} if,
+for some \(L-1\) past totals \(D(k)\in[0,A]\),
+\[
+ z_{j,t}=a+\sum_{k=t-L+j}^{t-1}D(k)\qquad(1\le j<L).
+\]
+For \(L=1\) the empty tail is generated.
+At a generated tail \(\bz\) the successor has
+\(\br'=\bv+\D\) and \((b',\bz')=(\bz,a)+D\one\).
+In particular \(\bz'\) is generated, and
+\begin{equation}\label{eq:single}
+ b'\le d+e-(A-D),\qquad b'\le D_i+e\quad\text{for every }i.
+\end{equation}
+Since \(d+e-A<0\), \(b'<D\le\sum_i r_i'\) for every
+\(\bv\ge0\). Thus \eqref{eq:J} is defined on this entire orthant.
+Let \(M_{\bz}(b)\) be the minimum of \(J_{\bz}\) subject only
+to \(\bv\ge0,\ \sum_i v_i\ge b\).
+
+Fix \(0<r<\min(d/5,\min_i u_i(h_L)/3)\). By \eqref{eq:static},
+for all \(h\) sufficiently close to \(h_L\) and all sufficiently
+small \(0\le e<r\),
+\begin{equation}\label{eq:safe}
+ e<l^0_{h,i}(b)<b-e,\qquad l^0_{h,i}(b)<U_i
+                      \qquad (r\le b\le d+e).
+\end{equation}
+Indeed at \(h_L\) each deficit and the sum of the others have
+strictly positive minima on \([r,d]\). For a successor with
+\(b'\ge r\), \eqref{eq:single} and \eqref{eq:safe} give
+\[
+      l^0_{h,i}(b')<b'-e\le D_i\le r_i'=v_i+D_i .
+\]
+For \(0<b'<r\), at most one successor cap can be below \(r\).
+Indeed two demands below \(r\) would give
+\(A-D>2(d-r)>d+e\), contradicting \eqref{eq:single}.
+
+\begin{lemma}\label[lemma]{lem:add}
+At each generated tail there is a constant \(K_{\bz}\) such that
+\begin{equation}\label{eq:add}
+ J_{\bz}(\bv)=K_{\bz}+\sum_i J_{i,\bz}(v_i),\qquad
+ J_{i,\bz}(x)=\phi_i(x)+Q_{i,\bz}(x).
+\end{equation}
+Each \(Q_{i,\bz}\) is convex, nonincreasing, continuous jointly
+in \(x,\bz\), and zero for \(x\ge e\).
+The unique minimizer \(t_i(\bz)\in[0,e]\) of \(J_{i,\bz}\)
+depends continuously on the tail. For \(L\ge2\), if any past total in
+the tail has shortfall from \(A\) greater than \(e\), all
+corrections \(Q_{i,\bz}\) vanish identically.
+\end{lemma}
+
+\begin{proof}
+We prove the decomposition by finite-horizon induction, then
+pass to the limit.
+
+\step{1}{The contribution from each cap}
+Fix a discount factor \(1/2\le\beta<1\). Use \eqref{eq:J}
+with the discounted value for the remaining finite horizon
+and multiply the continuation expectation by \(\beta\).
+The claim holds with zero continuation. Given the asserted form
+for the successor objective, its individual minimizers are unique
+by strict convexity on \([0,r]\) and strict increase beyond \(e\).
+For each fresh demand compare the successor minimum with caps
+\(v_i+D_i\) to its value with all \(v_i=e\).
+
+For \(b'\ge r\), the static split fits strictly and its corrections
+vanish by \eqref{eq:safe}. Since the corrections are nonnegative,
+it minimizes the sum. For \(b'\le0\) the minima separate and no
+cap at least \(e\) can matter. For \(0<b'<r\), no minimizing
+component can exceed \(\max(b',e)\), since reducing it to this
+bound would strictly improve the cost. Thus only a store with
+\(D_i<r\) can matter, and there is at most one. Even its cap is
+immaterial when \(v_i\ge e\) since
+\(v_i+D_i\ge\max(b',e)\) by \eqref{eq:single}. In all three
+cases the difference from the comparison value is a sum of functions
+of single \(v_i\)'s.
+Each is convex and nonincreasing since the minimization has
+linear constraints with a relaxing upper bound. Taking discounted
+expectations proves \eqref{eq:add}.
+
+If a past shortfall in the tail exceeds \(e\), then \(b'<D_i\)
+for every \(i\). When \(A-D>e\) the next tail still contains
+a shortfall greater than \(e\), so the induction hypothesis gives a static split,
+which fits. Otherwise every \(D_i\ge d-e>r\), so the caps are
+again immaterial by the preceding cases. This proves the last
+assertion in the induction.
+
+\step{2}{Passage to the relative value}
+Let \(Q_{\bz}\) denote the continuation term in \eqref{eq:J}
+or its discounted counterpart. Evaluating \eqref{eq:add} at
+\(e\one\) gives \(K_{\bz}=Q_{\bz}(e\one)\). Varying only
+component \(i\) gives
+\[
+ Q_{i,\bz}(x)=Q_{\bz}(e\one+(x-e)\mathbf e_i)-Q_{\bz}(e\one),
+\]
+where \(\mathbf e_i\) is the \(i\)th coordinate vector.
+For fixed discount, finite
+values converge to the discounted value and the expectations
+converge by monotone convergence before taking differences.
+For the centered limit in \cref{sec:fixedvalue}, constants cancel
+and convergence is uniform on bounded sets. This proves the identities
+for \(V_a\). The Lipschitz bound there gives joint continuity,
+and uniqueness on \([0,e]\) gives continuity of the minimizers.
+\end{proof}
+
+For \(0\le b\le r\), the uncapped minimizer for \(M_{\bz}(b)\)
+is unique. Indeed, every component is at most \(\max(b,e)\le r\)
+since decreasing a larger component to this bound strictly
+improves the objective. Thus strict convexity applies.
+Write \(\bl_{\bz}(b)\) for this minimizer and \(T_{\bz}=\sum_i t_i(\bz)\).
+Then
+\[
+ l_{\bz,i}(b)\ge t_i(\bz),\qquad
+ \sum_i l_{\bz,i}(b)=\max(b,T_{\bz}).
+\]
+A smaller component could be raised to its individual minimizer.
+Any excess over \(\max(b,T_{\bz})\) could be reduced at a
+component strictly above its minimizer.
+The components are nondecreasing in \(b\). Otherwise for two
+solutions \(\bu,\bv\) in order of increasing total we would have
+\(u_i>v_i\) and \(u_j<v_j\) for some \(i,j\). Transfer a small
+amount from \(i\) to \(j\) in \(\bu\) and the same amount from
+\(j\) to \(i\) in \(\bv\). This preserves both totals and strictly
+decreases the sum of the two costs by strict convexity, a
+contradiction. The total \(\max(b,T_{\bz})\) now gives
+the \(1\)-Lipschitz bound for each component. Continuity in the
+tail follows by minimization on the fixed compact feasible set
+in \([0,r]^n\) at each \(b\), using uniqueness.
+
+Let \(\bz_H\) be generated by \(L-1\) copies of \(A\).
+In the next comparison, for \(0\le b\le r\) write
+\(\bl(b)=\bl^0_h(b)\) if \(L\ge2\), and
+\(\bl(b)=\bl_{\varnothing}(b)\) if \(L=1\).
+Suppose that one period before receipt the tail \(\bz\) is
+generated and \(b_0<0\). The total constraint in \eqref{eq:W}
+is then slack. By \eqref{eq:add} the optimal dispatch leaves
+\(v_i=\min\{t_i(\bz),r_i\}\le t_i(\bz)\).
+We compare this upper bound at \(\bz=\bz_H\) with \(l_i(e)\).
+
+\begin{lemma}\label[lemma]{lem:room}
+If \(0<e\) is sufficiently small, then
+\begin{equation}\label{eq:room}
+              t_i(\bz_H)<l_i(e)\qquad(1\le i\le n).
+\end{equation}
+For \(L=1\) we also have \(\sum_i t_i(\bz_H)<e\).
+\end{lemma}
+
+\begin{proof}
+Write \(t_j\) for \(t_j(\bz_H)\) for each \(j\). Suppose for some
+\(i\) that \(t_i\ge l_i(e)\).
+Evaluate the continuation in \eqref{eq:J} at \(v_i=t_i\)
+and \(v_j=e\) for \(j\ne i\). In all three ranges of \(b'\)
+in Step~1 of the proof of \cref{lem:add}, the successor caps
+\(e+D_j\) for \(j\ne i\) admit the uncapped split. If \(b'\ge r\),
+the cap at \(i\) is strictly slack by \eqref{eq:safe}.
+At this tail \(b'=d+e-(A-D)\), so \(b'<r\) implies \(A-D>e\).
+For \(L\ge2\) the next objective then has no corrections.
+For both lead cases the uncapped component when \(0<b'<r\)
+satisfies, almost surely,
+\[
+    l_i(b')\le l_i(e)+(b'-e)^+<t_i+D_i .
+\]
+Here \(D_i>0\) and \(b'<e+D_i\) almost surely, by atomlessness
+and at least one other store. For \(b'\le0\) the uncapped component
+is zero for \(L\ge2\) and \(t_i\) for \(L=1\), again strictly
+below the cap almost surely.
+
+Thus varying \(v_i\) near \(t_i\) has zero derivative in the
+expected continuation, by the Lipschitz bound and dominated
+convergence (a right derivative at zero). If \(t_i>0\), this
+contradicts \(\phi_i'(t_i)>0\) at the minimum.
+For \(L\ge2\) this suffices by \(l^0_{h,i}(e)>0\), where the
+static split is given by \eqref{eq:static}.
+
+For \(L=1\), if \(\sum t_i\ge e\) then \(l_i(e)=t_i\)
+for every \(i\), with some \(t_i>0\), a contradiction.
+Thus \(\sum t_i<e\) and \(l_j(e)>t_j\) for some \(j\), so
+\(J_{j,\varnothing,-}'(l_j(e))>0\) by strict convexity.
+If \(l_i(e)=0\), then
+\(J_{i,\varnothing,+}'(0)\le\phi_i'(0)=0\) by \cref{lem:add}.
+Transferring a small amount from \(j\) to \(i\) would improve
+the sum. Hence every \(l_i(e)>0\), proving
+\eqref{eq:room}.
+\end{proof}
+
+\subsection{Two histories with the same total at receipt}\label{sec:histories}
+
+We can now compare \eqref{eq:neutral} across histories that differ
+only before the order. At receipt the warehouse coordinates will
+agree. The upper bounds on the individual deficits can still differ.
+
+\begin{proposition}\label[proposition]{prop:nonconstant}
+For \(h>h_L\) sufficiently close to \(h_L\), no minimizing
+invariant law of finite first moment in the reduced model has
+\(p\) constant almost surely.
+\end{proposition}
+
+\begin{proof}
+Suppose such a law exists. By the argument following
+\eqref{eq:localize}, \(a=a_0+e\) with \(e\ge0\) as small as
+required. Integrating the optimality inequality in \eqref{eq:fixed}
+against this law gives \(g_a\le g\), as shown after \cref{lem:fixed}.
+Since \(g_a\ge g\), we have \(g_a=g\). Start in \(\mathcal Z\)
+of \cref{lem:neutral} and follow minimizing splits for \(p=a\).
+Repeat \(\A\) at least \(L\) times and relabel the next date
+as \(-1\). At this date use either
+\(\A\) again or an interior vector with total
+\(x\in(0,A-d-e)\). In both histories the state at date zero
+belongs to \(\mathcal Z\) and \(q_0=b_{L-1,0}-a=D(-1)>0\).
+Thus \eqref{eq:neutral} applies to both. We use the same future
+demands.
+
+\step{1}{The effect of a cap at receipt}
+At date \(L\) both histories have
+\(b=b_{0,L}=a+\sum_{j=0}^{L-1}D(j)\) and the same tail
+\(\bz=\bz_L\), generated by dates \(1,\ldots,L-1\).
+Conditional on these latter demands, \(b\) has an atomless law.
+The function \(M_{\bz}\) is convex by minimization with a linear
+constraint, so it is differentiable except at countably many
+points for each tail. The one-sided derivatives are measurable
+as limits of difference quotients. Indeed on bounded ranges of
+\(b\) one can restrict the minimum to a common compact box by
+\cref{lem:add}, giving continuity in the tail and total.
+Thus \(M_{\bz}'(b)\) exists almost surely, and we may
+disregard \(b=0,r,d+e\).
+For \(r<b<d+e\), apply \eqref{eq:single} to the transition
+from \(L-1\) to \(L\). By \eqref{eq:safe} the static split
+fits strictly and its corrections vanish. Both facts persist
+for nearby totals with caps and tail fixed. For \(b<0\) the
+total constraint is slack in both problems. In either case
+both derivatives in \eqref{eq:neutral} equal \(M_{\bz}'(b)\).
+
+For \(0<b<r\) the constrained left derivative is at least
+\(\lambda=M_{\bz}'(b)\ge0\). This is immediate if
+\(\lambda=0\). If the uncapped optimum fits, the same is true
+for slightly smaller totals by monotonicity of its components,
+giving equality. Suppose \(\lambda>0\) and the uncapped optimum
+is excluded. It has total \(b\), so some component of a constrained
+optimum strictly exceeds its uncapped value. Each uncapped
+component minimizes \(J_{i,\bz}(u)-\lambda u\) over \(u\ge0\).
+Indeed apply the supporting inequality for \(M_{\bz}\) to the
+total of any nonnegative vector and use \eqref{eq:add}.
+At the increased component the left slope is therefore strictly
+larger than \(\lambda\), by strict convexity on \([0,r]\)
+and the bound \(\max(b,e)\) on optimal components. Reducing
+this component by a small amount while reducing \(b\) by the
+same amount gives, at a constrained minimizing split \(\bv\)
+and such an index \(i\),
+\[
+ \partial_b^-W_{\bz}(\br_L,b)
+       \ge J_{i,\bz,-}'(v_i)>\lambda .
+\]
+
+\step{2}{The large total at date \(-1\)}
+We claim that both constrained derivatives equal \(M_{\bz}'(b)\)
+almost surely here. It remains to address \(0<b<r\).
+If every \(D_{i,L-1}>b\), then \(r_{i,L}>b\) for every \(i\).
+When \(T_{\bz}\le b\), the uncapped split has total \(b\)
+and fits strictly. When \(T_{\bz}>b\), the constrained split
+has components \(\min(t_i(\bz),r_{i,L})\). Their sum exceeds
+\(b\), since either no component is cut or a cut component alone
+exceeds \(b\). Thus the total constraint is slack in both problems
+and the derivatives are zero in this branch.
+
+If some \(D_{i,L-1}\le b\), \eqref{eq:receipt} implies
+\[
+       \sum_{j=0}^{L-2}(A-D(j))
+       \le d+e-A_i\le e .
+\]
+In this history \(b_{0,L-1}\ge d\). Thus the preceding split
+is static and every component exceeds \(e\) by \eqref{eq:safe}.
+At receipt \(r_{i,L}>D_{i,L-1}+e\ge b\) for every \(i\),
+and each \(t_i(\bz)\le e\) also fits strictly.
+In every strict-fit case, continuity of \(\bl_{\bz}\) gives
+\(W_{\bz}(\br_L,\cdot)=M_{\bz}\) near \(b\), proving the claim.
+It follows from \eqref{eq:neutral} that
+\begin{equation}\label{eq:meanM}
+                       \E M_{\bz}'(b)=h .
+\end{equation}
+If \(e=0\), all corrections vanish by \cref{lem:add}. Hence
+\(M_{\bz}'(b)-h=m_h'(b)\), so \eqref{eq:meanM} gives
+\(R_h'(a_0)=0\), contrary to \eqref{eq:sign}.
+
+\step{3}{The smaller total at date \(-1\)}
+Now \(e>0\), and \(b_{0,L-1}\le d+e-A+x<0\).
+Hence \(v_{i,L-1}\le t_i(\bz_{L-1})\) regardless of the
+earlier retail caps. Choose \(i\) with \(A_i=d\).
+Consider the support word with vectors \(\A\) at dates
+\(0,\ldots,L-2\) and at date \(L-1\) zero at \(i\) and the
+upper endpoints elsewhere. Then \(\bz_{L-1}=\bz_H\) and \(b=e\).
+If \(L\ge2\) the tail \(\bz_L\) contains shortfall \(d>e\), so the
+uncapped receipt optimum is static. For either lead case,
+\[
+     r_{i,L}\le t_i(\bz_H)< l_i(e)
+\]
+by \cref{lem:room}. The strict exclusion persists on a neighborhood
+of positive probability, since \(t_i(\bz_{L-1})+D_{i,L-1}\)
+and the uncapped choice are continuous in the demand word.
+We may keep \(T_{\bz_L}<b<r\) throughout this neighborhood,
+by \cref{lem:room} for \(L=1\) and by vanishing of the
+corrections otherwise. Hence \(M_{\bz_L}(b)>M_{\bz_L}(T_{\bz_L})\).
+By convexity and Step~1, almost surely on this event,
+\[
+ \partial_b^-W_{\bz_L}(\br_L,b)>M_{\bz_L}'(b)>0 .
+\]
+By Step~1 the left derivative is at least \(M_{\bz_L}'(b)\)
+almost surely on the complement.
+Thus \(\E\partial_b^-W_{\bz_L}(\br_L,b)>\E M_{\bz_L}'(b)=h\)
+by \eqref{eq:meanM}, contradicting \eqref{eq:neutral}.
+\end{proof}

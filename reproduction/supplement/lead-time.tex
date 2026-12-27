@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Haibo Lu},pdftitle={The critical holding rate for long supplier lead times}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{The critical holding rate for long supplier lead times}
+\author{Haibo Lu\\\normalsize Shanghai Institute of Technology}
+\date{Supplement to \emph{From one warehouse order target to a continuum}}
+\begin{document}
+\maketitle
+
+\section{The scale of the balance threshold}\label{sec:scale}
+
+The critical rate in the paper is the highest warehouse holding
+rate at which free reallocation gives the physical optimum.
+We calculate how rapidly this rate decreases with supplier lead
+time \(L\) when all retail data stay fixed. The conclusions to
+the right of this threshold in Theorems~2.3 and~2.4 of the paper
+require both inequalities in (2.15) there. Theorem~2.4 also
+requires continuous strictly positive demand densities on the
+closed supports. The asymptotics below give no width for either
+right-hand neighborhood.
+
+For \(n\ge2\) let \(D_i\) be independent atomless demands with
+full supports \([0,A_i]\), \(0<A_i<\infty\), and use independent
+copies over dates. For fixed positive integer \(\ell_i\), let
+\(F_{Y_i}\) denote the distribution function of the sum \(Y_i\)
+of \(\ell_i+1\) independent copies of \(D_i\).
+With \(H_i,P_i>0\) and \(z^+=\max(z,0)\), set
+\[
+ G_i(y)=\E[H_i(y-Y_i)^++P_i(Y_i-y)^+],\qquad
+ G(y)=\min_{\sum y_i=y}\sum_i G_i(y_i).
+\]
+For \(-\min_i P_i\le s\le H_{\min}=\min_i H_i\), let
+\[
+ u_i(s)=F_{Y_i}^{-1}\left(\frac{P_i+s}{H_i+P_i}\right),
+ \qquad U(s)=\sum_i u_i(s).
+\]
+Endpoint quantiles are support endpoints. Equalizing the marginal
+costs \(G_i'(y)=(H_i+P_i)F_{Y_i}(y)-P_i\) gives
+\(G'(U(s))=s\). Indeed the common marginal supports \(G\) from
+below, and varying one component gives the matching derivatives.
+Since \(U\) is continuous and strictly increasing, \(G'\) on this
+range is its inverse, with constant extensions on the two outer
+rays.
+
+Write \(D=\sum_i D_i\), \(A=\sum_i A_i\), \(d=\min_i A_i\).
+For independent demand vectors \((D_i^{(k)})_i\) write
+\(D^{(k)}=\sum_iD_i^{(k)}\) and put
+\begin{align}
+ T_L&=\sum_{k=1}^L(A-D^{(k)}),\qquad Z_L=(d-T_L)^+,\nonumber\\
+ h_L&=\sup\{0<h\le H_{\min}:\E G'(U(h)-Z_L)\le0\}.
+ \label{eq:def}
+\end{align}
+Small deviations of sums of positive independent copies with
+power-law density behavior at zero are studied by Rozovsky
+\cite[p.~197, Corollary~3]{Roz}. We derive the truncated first
+moment here by integration over the individual retail shortfalls.
+
+\begin{proposition}\label{prop:limit}
+The set in \eqref{eq:def} is \((0,h_L]\) with \(h_L>0\), and
+\(h_L^{1/L}\to0\).
+If each \(Y_i\) has a continuous positive density \(f_{Y_i}\)
+near \(u_i(0)\), then
+\begin{equation}\label{eq:equiv}
+ h_L\sim\kappa\,\E Z_L,\qquad
+ \kappa=\left(\sum_i\frac{1}{(H_i+P_i)f_{Y_i}(u_i(0))}\right)^{-1}.
+\end{equation}
+Suppose in addition that near zero \(A_i-D_i\) has density
+\(c_i x^{p_i-1}(1+\beta_i x+o(x))\) with \(c_i,p_i>0\).
+With \(p=\sum_i p_i\) and \(\Gamma\) the gamma function,
+\begin{equation}\label{eq:tail}
+ \E Z_L\sim
+ \frac{d^{Lp+1}}{\Gamma(Lp+2)}
+ \left(\prod_i c_i\Gamma(p_i)\right)^L
+ \exp\left(\frac{d}{p}\sum_i p_i\beta_i\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We relate the critical rate to a moment at the boundary of the
+demand support and then evaluate that moment.
+
+\par\noindent\textbf{Step 1. The marginal cost near its zero.}
+The integrand in \eqref{eq:def} equals \(h\) on the event
+\(Z_L=0\), of positive probability, and is nondecreasing in
+\(h\) elsewhere. Hence its expectation increases strictly. At \(h=0\) the expectation is strictly negative, since
+\(\Prob(Z_L>0)>0\) and \(G'\) increases strictly through zero.
+By continuity the set is \((0,h_L]\) with \(h_L>0\).
+For fixed \(h\in(0,H_{\min}]\) the expectation tends to
+\(h\) by bounded convergence since \(T_L\to\infty\) almost surely.
+Thus \(h_L\to0\), and for all large \(L\) continuity gives
+\begin{equation}\label{eq:root}
+ h_L=\E\left[G'(U(h_L))-G'(U(h_L)-Z_L)\right].
+\end{equation}
+The right side is at most a constant times
+\(\Prob(T_L\le d)\le e^{td}(\E e^{-t(A-D)})^L\) for every
+\(t>0\). Taking upper limits of \(L\)th roots, then letting
+\(t\to\infty\), gives zero since \(\Prob(D=A)=0\).
+
+Let \(F_L(r)=\Prob(T_L\le r)\), with \(T_0=0\). For \(0<2\epsilon<r\le d\)
+put \(p_\epsilon=\Prob(\epsilon\le A-D\le2\epsilon)>0\).
+Counting summands in this interval when \(T_L\le r\) yields
+\[
+ Lp_\epsilon F_L(r-2\epsilon)
+ \le Lp_\epsilon F_{L-1}(r-2\epsilon)
+ \le (r/\epsilon)F_L(r).
+\]
+For fixed \(0<\delta<d\) iterate \(k\) times between
+\(d-\delta\) and \(d-\delta/2\) with \(2\epsilon=\delta/(2k)\).
+Since \(\E Z_L\ge(\delta/2) F_L(d-\delta/2)\), we obtain
+\begin{equation}\label{eq:concentrate}
+ \frac{F_L(d-\delta)}{\E Z_L}=O_{\delta,k}(L^{-k})
+                   \qquad(k=1,2,\ldots).
+\end{equation}
+Under the density hypothesis of \eqref{eq:equiv}, differentiating
+the quantiles gives \(G''(U(0))=1/U'(0)=\kappa\), with \(G''\)
+continuous nearby. Given \(\varepsilon>0\), choose \(0<\delta<d\)
+so that \(|G''(x)-\kappa|\le\varepsilon\) for \(|x-U(0)|\le2\delta\).
+For all large \(L\), \(|U(h_L)-U(0)|\le\delta\), so the mean
+value theorem gives
+\[
+ \left|\frac{G'(U(h_L))-G'(U(h_L)-Z_L)}{Z_L}-\kappa\right|
+ \le\varepsilon\qquad(0<Z_L\le\delta).
+\]
+By \eqref{eq:concentrate} the contribution of \(Z_L>\delta\)
+to \eqref{eq:root} and the first moment on that event are both
+\(o(\E Z_L)\). This proves \eqref{eq:equiv}.
+
+\par\noindent\textbf{Step 2. Integration over retail shortfalls.}
+Write \(x_{ik}=A_i-D_i^{(k)}\). For small fixed \(\delta>0\)
+the contribution to \(\E Z_L\) from any \(x_{ik}>\delta\)
+is negligible in relative terms. For one such entry it is at most
+\(d\) times the probability that all other entries sum to at most
+\(d-\delta\). By reinstating the independent entry and requiring
+it to be at most \(\delta/2\), that probability is at most
+\(F_L(d-\delta/2)/\Prob(A_i-D_i\le\delta/2)\). Sum over \(nL\)
+entries and use \eqref{eq:concentrate} with \(k=2\).
+
+Over \(x_{ik}\ge0,\ \sum_{i,k}x_{ik}\le d\), successive beta
+integrals give
+\[
+ \int (d-\textstyle\sum x_{ik})\prod_{i,k}c_i x_{ik}^{p_i-1}\,dx
+   =\frac{d^{Lp+1}}{\Gamma(Lp+2)}
+        \left(\prod_i c_i\Gamma(p_i)\right)^L .
+\]
+Under the probability obtained by normalizing this integrand,
+put \(a_L=Lp+2\). The same integrals give mean \(dLp_i/a_L\)
+and variance \(d^2Lp_i(a_L-Lp_i)/(a_L^2(a_L+1))\)
+for \(\sum_k x_{ik}\). Also
+\(\sum_{i,k}\E x_{ik}^2=d^2L\sum_i p_i(p_i+1)/(a_L(a_L+1))\to0\)
+under this probability. Hence \(\sum_k x_{ik}\to dp_i/p\)
+and \(\max x_{ik}\to0\) in probability.
+
+On \(\max x_{ik}\le\delta\), the product of the ratios of
+actual densities to \(c_i x_{ik}^{p_i-1}\) is bounded by
+\(e^{Cd}\) for some \(C\). Its logarithm differs from
+\(\sum_{i,k}\beta_i x_{ik}\) by a term tending to zero in
+probability, since the sum of the arguments is bounded by \(d\).
+The expectation of the product times the indicator of this region
+therefore tends to the exponential in \eqref{eq:tail} by bounded
+convergence in probability. Together with the negligible relative
+contribution of the complement this proves \eqref{eq:tail}.
+\end{proof}
+
+For independent uniforms on \([0,1]\) and \([0,2]\), take
+\(\ell_i=P_i=1\), \(H_1=7\), \(H_2=31\). At both stores
+\(G_i'(y)=4y^2-1\) for \(0\le y\le1\), so \(G'(y)=y^2-1\)
+near \(U(0)=1\) and \(\kappa=2\).
+With \(d=1,\ p_1=p_2=1,\ c_1=1,\ c_2=1/2\) and
+\(\beta_1=\beta_2=0\), \eqref{eq:equiv}--\eqref{eq:tail}
+give \(h_L\sim 2^{1-L}/(2L+1)!\).
+
+\section*{Disclosure of AI use}
+\begingroup
+\raggedright
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+\par\endgroup
+
+\begin{thebibliography}{1}
+\bibitem{Roz}
+L.~V. Rozovsky.
+\href{https://ftp.pdmi.ras.ru/pub/publicat/znsl/v396/p195.pdf}{Small
+deviation probabilities for sums of independent positive random
+variables, whose density has a power decay at zero}.
+\emph{Zap. Nauchn. Sem. POMI} \textbf{396} (2011), 195--203
+(in Russian).
+\end{thebibliography}
+\end{document}

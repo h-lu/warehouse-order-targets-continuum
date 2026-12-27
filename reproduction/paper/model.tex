@@ -1,0 +1,303 @@
+\section{The inventory system and the critical rate}\label{sec:model}
+
+The inventory position used to specify a target counts all incoming
+stock. The amount available to ship depends on which receipts have
+already arrived. We keep both quantities in the model.
+
+\subsection{When orders can be used}\label{sec:timing}
+
+One warehouse serves \(n\ge2\) retailers. The supplier lead \(L\)
+and the retail leads \(\ell_i\) are positive integers. Stock is
+divisible. At the start of a period all due receipts arrive. The
+warehouse then has \(w\ge0\) units on hand and \(a^w_j\ge0\) due in
+\(j\) periods for \(1\le j<L\). Retailer \(i\) has net inventory
+\(I_i\in\R\) and \(a^i_j\ge0\) due in \(j\) periods for
+\(1\le j<\ell_i\). Negative net inventory is fully backlogged.
+Any finite such initial state \(\xi\) is allowed. The retail and
+warehouse echelon inventory positions are
+\begin{equation}\label{eq:positions}
+ x_i=I_i+\sum_{j=1}^{\ell_i-1}a^i_j,\qquad
+ E=w+\sum_{j=1}^{L-1}a^w_j+\sum_i x_i .
+\end{equation}
+The controller sees all stocks and pipelines and all past demands
+and decisions. It may use auxiliary randomness independent of the
+demand sequence. Before observing
+current demand it places an order \(q\) and dispatches \(\sigma_i\)
+to retailer \(i\), with
+\begin{equation}\label{eq:physical}
+ q\ge0,\quad \sigma_i\ge0,\quad
+ W=w-\sum_i\sigma_i\ge0,\qquad y_i=x_i+\sigma_i .
+\end{equation}
+Orders and dispatches at date \(t\) arrive at \(t+L\) and
+\(t+\ell_i\), respectively. A receipt can be shipped immediately.
+There are no returns, lateral transfers, disposal or capacity limits.
+
+The vectors \(\D_t=(D_{i,t})_{i=1}^n\) of demands are independent
+and identically distributed across dates. In a generic vector
+\(\D\) the components are independent and atomless, each with
+support the whole interval \([0,A_i]\), \(0<A_i<\infty\).
+Write
+\[
+  D=\sum_i D_i,\quad D(t)=\sum_i D_{i,t},\quad \A=(A_i)_i,\quad
+  A=\sum_i A_i,\quad d=\min_i A_i .
+\]
+Append \(a^w_L=q\) and \(a^i_{\ell_i}=\sigma_i\) before shifting
+the pipelines. At the next decision
+\[
+  w'=W+a^w_1,\qquad I_i'=I_i-D_i+a^i_1,\qquad
+  x_i'=y_i-D_i,\qquad E'=E+q-D .
+\]
+Every remaining pipeline entry shifts down one index.
+The only charges are \(hW\) and
+\(\sum_i c_i(I_i-D_i)\), where
+\[
+ c_i(z)=H_i z^++P_i z^-,\quad H_i,P_i>0,\qquad
+ 0<h\le H_{\min}=\min_i H_i .
+\]
+In particular there is no charge in transit and no order or dispatch
+cost. Let \(N_T\) denote the expected total charge at dates
+\(0,\ldots,T-1\). The criterion is
+\(\limsup_{T\to\infty} N_T/T\). Denote its infimum over all
+nonanticipating policies by \(g\), suppressing the initial state
+since we will show that \(g\) is independent of \(\xi\).
+
+The restriction concerns the inventory position immediately after
+ordering. Dispatches leave that position unchanged.
+
+\begin{definition}\label[definition]{def:list}
+A policy uses a fixed list \(\mathcal L\subset\R\) if at every
+date \(q>0\) implies \(E+q\in\mathcal L\). For an integer \(J\ge1\), let
+\(g_J(\xi)\) be the infimum of the criterion over all fixed lists
+of at most \(J\) levels and all policies using them. A fixed
+base-stock rule at level \(S\) orders \(q=(S-E)^+\).
+\end{definition}
+
+A one-element list permits skipping even when \(E<S\).
+Under every list restriction the controller remains free to use the
+full history for both decisions, subject to \eqref{eq:physical}.
+
+\subsection{Costs on dispatch dates}\label{sec:shift}
+
+We express the retail loss affected by a dispatch in terms of its
+position \(y_i\). Write \(Y_i\) for a sum of \(\ell_i+1\)
+independent copies of \(D_i\), with distribution function \(F_i\).
+The net stock just after demand at \(t+\ell_i\) is
+\(y_{i,t}-\sum_{j=0}^{\ell_i}D_{i,t+j}\). Later dispatches arrive
+too late to affect it. Conditional on all information through the
+decision at \(t\), the corresponding expected retail loss is \(G_i(y_{i,t})\), where
+\begin{equation}\label{eq:shift}
+ G_i(y)=\E c_i(y-Y_i),\qquad C=hW+\sum_i G_i(y_i).
+\end{equation}
+If \(M_T\) sums the expected costs \(C\) over \(T\) decisions
+and \(\ell=\max_i\ell_i\), then
+\begin{equation}\label{eq:sandwich}
+ M_{T-\ell}\le N_T\le M_T+C_{\rm init}\qquad(T\ge\ell).
+\end{equation}
+Here \(C_{\rm init}\) sums each store's expected retail costs
+at dates \(0,\ldots,\ell_i-1\). These are finite and independent
+of the policy. Both inequalities follow by
+matching dates and using nonnegativity. Thus the upper averages
+agree even for unstable policies. In the shifted problem it suffices
+to retain \((w,(a^w_j)_j,(x_i)_i)\) as state. Its update and costs
+depend only on this state, the decisions and fresh demand. Extra
+observations and memory are still allowed.
+
+The reference retail position \(U_i\) is the smallest minimizer of
+\(G_i(y)-hy\), since moving a unit out of the warehouse saves \(h\).
+The law of \(Y_i\) is atomless with full support on
+\([0,(\ell_i+1)A_i]\). Hence
+\begin{equation}\label{eq:quantile}
+ G_i'(y)=(H_i+P_i)F_i(y)-P_i,\qquad
+ U_i=u_i(h),\quad u_i(\lambda)=F_i^{-1}
+      \left(\frac{P_i+\lambda}{P_i+H_i}\right).
+\end{equation}
+We take quantiles on the closed support, including both endpoints.
+Put \(P_{\min}=\min_i P_i\) and
+\(U(\lambda)=\sum_i u_i(\lambda)\) for
+\(-P_{\min}\le\lambda\le H_{\min}\). Write \(U=U(h)\).
+
+For a fixed \(h\), the following coordinates separate the present
+shipment constraints from the effects of orders still in transit.
+The deficits before and after dispatch are \(r_i=U_i-x_i\) and
+\(v_i=U_i-y_i\). Define
+\begin{equation}\label{eq:deficit}
+ b_j=\sum_i r_i-w-\sum_{k=1}^j a^w_k\quad(0\le j<L),\qquad
+ p=b_{L-1}-q=U-(E+q).
+\end{equation}
+We call \(\bb=(b_0,\ldots,b_{L-1})\) the warehouse coordinates
+and \(p\) the order coordinate. At a positive order the target is
+\(U-p\). At a skip \(p=b_{L-1}\), with no list constraint.
+The state \(s=(\br,\bb)\) and action \((\bv,p)\) obey
+\begin{align}
+ &\sum_i r_i\ge b_0\ge\cdots\ge b_{L-1},\quad
+ v_i\le r_i,\quad \sum_i v_i\ge b_0,\quad p\le b_{L-1},
+ \label{eq:constraints}\\
+ &\br'=\bv+\D,\qquad
+ \bb'=(b_1,\ldots,b_{L-1},p)+D\one .\label{eq:update}
+\end{align}
+Conversely each such state is realized by taking
+\(w=\sum_i r_i-b_0\), \(a^w_j=b_{j-1}-b_j\),
+\(I_i=U_i-r_i\) and empty retail pipelines. For a given physical
+state we keep its actual pipelines and use
+\(q=b_{L-1}-p,\ \sigma_i=r_i-v_i,\ W=\sum_i v_i-b_0\).
+In particular, \(\sum_i v_i\ge b_0\) enforces the use of on-hand
+stock only. With
+\(\phi_i(v)=G_i(U_i-v)-G_i(U_i)+hv\) and \(C_{\rm ref}=\sum_i G_i(U_i)\),
+\begin{equation}\label{eq:cost}
+ C=C_{\rm ref}+\sum_i\phi_i(v_i)-h b_0.
+\end{equation}
+Each \(\phi_i\) is convex, minimized at zero, strictly increasing
+on \([0,\infty)\) and strictly convex on \([0,U_i]\).
+
+We call \eqref{eq:constraints}--\eqref{eq:cost} with
+\(\br,\bv\ge0\) the \emph{reduced model}. Given a physical
+policy \(\pi\), construct \(\widetilde\pi\) from the same start
+by simulating \(\pi\) on the same demands and randomization.
+Copy its orders and use postdispatch deficits
+\begin{equation}\label{eq:clip}
+          \widetilde v_i=\max\{v_i,\min(\widetilde r_i,0)\}.
+\end{equation}
+By \eqref{eq:deficit} and \eqref{eq:update}, copying \(q\)
+preserves \(\bb,p\) and hence the dates and levels of positive
+orders. Inductively \(\widetilde r_i\ge r_i\), so
+\(v_i\le\widetilde v_i\le\widetilde r_i\) and
+\(\sum_i\widetilde v_i\ge b_0\). Thus the new dispatches are feasible.
+The warehouse holding charge can increase. With identical receipts,
+\[
+ \widetilde w'-w'=\widetilde W-W=\sum_i(\widetilde v_i-v_i)\ge0 .
+\]
+Each increase of a deficit moves it toward zero, so
+the \emph{total shifted cost} satisfies
+\[
+ \widetilde C-C=\sum_i[\phi_i(\widetilde v_i)-\phi_i(v_i)]\le0
+\]
+by \eqref{eq:cost}. In particular
+\(M_T(\widetilde\pi)\le M_T(\pi)\) for every \(T\).
+
+While \(\widetilde r_i<0\), we have \(\widetilde v_i=\widetilde r_i\)
+and \(\widetilde r_i'=\widetilde r_i+D_i\). Once nonnegative,
+\(\widetilde r_i\) stays nonnegative. A sufficiently long block has positive probability
+of consuming all initial retail excesses. Thus the entry time of
+\(\widetilde\pi\) into the reduced model has a geometric tail in
+disjoint blocks, uniformly in \(\pi\) from a fixed physical start.
+
+\subsection{One level and the loss with finitely many levels}\label{sec:statement}
+
+For the cost of assigning a total retail position without regard to
+past shipments, set
+\begin{equation}\label{eq:pool}
+ G(y)=\min_{\sum_i y_i=y}\sum_iG_i(y_i),\qquad y_i\in\R .
+\end{equation}
+The minimum exists by linear growth at both ends. At a minimum
+the marginals coincide by pairwise transfers. For an interior
+common marginal \(\lambda\), the unique total is \(U(\lambda)\)
+by \eqref{eq:quantile}. This function is continuous and strictly
+increasing. Totals below or above its range are obtained by extending
+a store with the corresponding extreme slope along its linear ray.
+Thus the common slope is unique for each total. The supporting
+line with that slope bounds \(G\) below, and varying just one
+position gives the matching derivatives. In particular \(G\) is
+continuously differentiable and
+\begin{equation}\label{eq:marginal}
+             G'(U(\lambda))=\lambda .
+\end{equation}
+
+Given a sequence of independent copies of \(D\), write \(X_j\)
+for the sum of the first \(j\), with \(X_0=0\). Over \(L\) dates the shortfall from maximal aggregate
+demand is \(LA-X_L\). Define
+\begin{align}
+ a_0&=d-LA,\qquad Z_L=(a_0+X_L)^+,\label{eq:edge}\\
+ B_L(h)&=\E G'(U(h)-Z_L),\qquad
+ h_L=\sup\{h\in(0,H_{\min}]: B_L(h)\le0\}.\label{eq:cutoff}
+\end{align}
+The function \(B_L\) is continuous and strictly increasing.
+On \(\{Z_L=0\}\), an event of positive probability, the integrand
+equals \(h\), and elsewhere it is nondecreasing. Also \(B_L(0)<0\)
+since \(\Prob(Z_L>0)>0\) and \(G'\) increases strictly near
+\(U(0)\). Thus \(h_L>0\).
+
+The target used when a policy orders may vary even in stationarity.
+To describe this variation we exclude dates without an order.
+
+\begin{definition}\label[definition]{def:law}
+An invariant state-action law \(\mu\) in the reduced model is a
+probability on feasible pairs \((s,(\bv,p))\) for which
+\eqref{eq:update}, with fresh independent demand, gives back the
+state marginal. Its cost is the integral of \eqref{eq:cost}.
+Its target measure is the finite measure on Borel subsets of
+\(\R\) given by
+\[
+      \Lambda_\mu(B)=\mu\{U-p\in B,\ b_{L-1}-p>0\}.
+\]
+\end{definition}
+
+We can realize such a law in stationarity by sampling the action
+conditionally on the state. We now relate the support of
+\(\Lambda_\mu\) at optimality to the cost of a fixed list.
+
+\begin{theorem}\label{thm:transition}
+Fix all leads, retail rates and demand laws as in \cref{sec:timing}.
+For \(0<h\le h_L\), one fixed base-stock rule attains the
+unrestricted optimum from every finite initial state. For the
+conclusions to the right of \(h_L\), assume
+\begin{equation}\label{eq:interior}
+ h_L<H_{\min},\qquad G'(U(h_L)-d)>-P_{\min}.
+\end{equation}
+There is \(\eta>0\) with \(h_L+\eta<H_{\min}\) such that, for
+each \(h\in(h_L,h_L+\eta)\), the reduced model has a unique
+minimizer \(\mu_*\) of cost among invariant state-action laws of
+finite first moment. Its cost is \(g\). In the average-cost
+optimality equation \eqref{eq:bellman} constructed below, the
+minimizing action is unique and continuous on the support of
+the state marginal of \(\mu_*\). The support of \(\Lambda_{\mu_*}\) contains a
+nondegenerate interval. Moreover,
+\[
+                 g_J(\xi)>g\qquad(J\ge1)
+\]
+for every finite initial state \(\xi\) in the physical system.
+\end{theorem}
+
+The second inequality in \eqref{eq:interior} ensures that at the
+boundary even the smallest total \(U(h_L)-d\) in the relaxed
+allocation has a strictly positive optimal position at each store.
+With a density assumption we can also estimate the loss from
+restricting the targets.
+
+\begin{theorem}\label{thm:rate}
+Assume \eqref{eq:interior} and suppose each \(D_i\) has a density
+\(f_i:[0,A_i]\to(0,\infty)\) continuous on the closed interval. For \(h\in(h_L,h_L+\eta)\),
+reducing \(\eta>0\) if necessary, the target measure
+\(\Lambda_{\mu_*}\) of \cref{thm:transition} has a nonzero
+absolutely continuous component. For each such \(h\) there are \(0<c<C'<\infty\),
+independent of \(J\) and \(\xi\), such that
+\begin{equation}\label{eq:rate}
+       cJ^{-2}\le g_J(\xi)-g\le C'J^{-2}\qquad(J\ge2).
+\end{equation}
+\end{theorem}
+
+Both inequalities in \eqref{eq:interior} hold for any number
+\(n\ge2\) of independent uniforms on \([0,A_i]\) with
+\(H_i=P_i=1\) and arbitrary positive leads. Indeed
+\(U(1)=2U(0)\) by symmetry and \(U(0)\ge A>d\), so
+\(B_L(1)>0\) and \(U(h_L)-d>0=U(-1)\). The threshold can
+also be evaluated explicitly with unequal holding rates.
+
+\begin{example}\label[example]{ex:uniform}
+Let the two demands be uniform on \([0,1]\) and \([0,2]\).
+Take \(\ell_i=P_i=1\), \(H_1=7\) and \(H_2=31\). On \([0,1]\)
+we have \(F_i(y)=y^2/(2A_i^2)\), so \(G_i'(y)=4y^2-1\)
+at both stores. Thus \(G'(y)=y^2-1\) for
+\(0\le y\le2\) and \(U(h)=\sqrt{1+h}\) for \(0\le h\le3\).
+Here \(d=1\). The \(2L\) shortfalls from the demand endpoints
+have joint density \(2^{-L}\) on the unit simplex. Integrating
+\((1-\sum x_j)^k\) successively gives
+\(\E Z_L^k=k!/[2^L(2L+k)!]\) for positive integers \(k\).
+Consequently \(h_L\) is the root in \((0,3)\) of
+\[
+ h=\frac{2}{2^L}\left(\frac{\sqrt{1+h}}{(2L+1)!}
+                          -\frac{1}{(2L+2)!}\right).
+\]
+Indeed the right side is positive at zero and less than three at
+three. Also \(U(h_L)-1>0=U(-1)\), so \eqref{eq:interior} holds.
+For \(L=1\) the root is \((\sqrt{139}-2)/72\).
+\end{example}

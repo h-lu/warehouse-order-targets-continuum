@@ -1,0 +1,126 @@
+\section{When free reallocation gives the physical optimum}\label{sec:balance}
+
+Dropping the bounds \(v_i\le r_i\) permits the warehouse to undo
+old shipments. In this relaxation the cost of the best allocation
+depends only on \(w+\sum_i x_i=U-b_0\).
+
+For \(b=b_0\) let \(m_h(b)\) be the minimum of \eqref{eq:cost}
+over \(\sum_i v_i\ge b\) without individual caps. Negative deficits
+can be raised to zero without increasing the cost. The minimizing
+nonnegative deficits sum to \(b^+\) since their losses are strictly
+increasing. For \(b>0\) a minimum in \eqref{eq:pool} at \(U-b\)
+can be chosen with every \(y_i\le U_i\) by \eqref{eq:quantile}.
+Consequently
+\begin{equation}\label{eq:scalar}
+ m_h(b)=G(U-b^+)+h b^-,\quad
+ m_h'(b)=-G'(U-b^+),\quad R_h(a)=\E m_h(a+X_L).
+\end{equation}
+The derivative at zero uses \eqref{eq:marginal}. Both \(m_h\)
+and \(R_h\) are convex and coercive, and bounded slopes permit
+differentiation under the expectation. The derivative \(m_h'\) increases strictly
+through zero at \(b_h=U-U(0)>0\). Since \(X_L\) has full support
+on \([0,LA]\), any zero of \(R_h'(a)=\E m_h'(a+X_L)\)
+satisfies \(a<b_h<a+LA\). Near each such zero the derivative
+increases strictly, by positive probability of hitting the strictly
+increasing part of \(m_h'\). Thus \(R_h\) has a unique minimizer
+\(a_h\), and
+\begin{equation}\label{eq:sign}
+ R_h'(a_0)=-B_L(h),\qquad
+ a_h\le a_0\ \Longleftrightarrow\ h\le h_L .
+\end{equation}
+
+The physical obstruction to attaining this minimum comes from two
+demand windows with \(L-1\) dates in common.
+
+\begin{proposition}\label[proposition]{prop:balance}
+The optimum satisfies \(g\ge R_h(a_h)\), with equality exactly
+when \(h\le h_L\). In this range the level \(S=U-a_h\)
+suffices with a suitable feasible dispatch rule.
+\end{proposition}
+
+\begin{proof}
+We bound the cost of each order and its eventual allocation,
+then test feasibility over successive dates.
+
+\step{1}{The cost at receipt}
+For \(t\ge L\), iteration of \eqref{eq:update} gives
+\begin{equation}\label{eq:receipt}
+ b_{0,t}=p_{t-L}+\sum_{j=t-L}^{t-1}D(j) .
+\end{equation}
+Conditional on all information through the decision at \(t-L\),
+the sum has law \(X_L\).
+Thus \(\E C_t=R_h(a_h)+\E\mathcal R_t\), where
+\begin{equation}\label{eq:regret}
+ \mathcal R_t=C_t-m_h(b_{0,t})+R_h(p_{t-L})-R_h(a_h)\ge0.
+\end{equation}
+Indeed \(\E m_h(b_{0,t})=\E R_h(p_{t-L})\), and both differences
+in \eqref{eq:regret} are nonnegative. This proves the lower bound.
+
+In the relaxation the rule
+\(p=\min(b_{L-1},a_h)\) reaches \(p=a_h\) after a wait for
+sufficient demand. Thereafter the constraint \(p\le b_{L-1}\)
+always permits this order. Minimizing the relaxed dispatch cost
+then attains the bound after the initial pipeline has passed.
+
+\step{2}{Successive physical allocations}
+If \(a_h\le a_0\), use this order rule in the physical system.
+Initially withhold dispatches until \(\br\ge0\) and \(p=a_h\),
+and for \(L\) decisions starting with the first such date.
+From that receipt onward,
+\begin{equation}\label{eq:fit}
+ b_{0,t}\le a_h+LA-A_i+D_{i,t-1}\le D_{i,t-1}\le r_{i,t}.
+\end{equation}
+Thus every nonnegative minimizing split of total \(b_{0,t}^+\)
+fits. We may choose one measurably by \eqref{eq:quantile},
+assigning any extension along a linear ray to the first eligible
+store. The initial wait has a geometric tail in blocks and period costs
+grow at most linearly during the wait. From the first such receipt,
+each shifted cost has conditional mean \(R_h(a_h)\) given the
+history through the corresponding order, by \eqref{eq:receipt}.
+This proves attainment, also in physical time by \eqref{eq:sandwich}.
+
+Suppose \(a_h>a_0\), and take \(i\) with \(A_i=d\). We exhibit
+the windows for receipts at \(t,t+1\), with oldest vector zero, intervening
+total \(u\) over \(L-1\) dates and newest vector of total \(v\)
+with zero at \(i\). At \(p=a_h\) their deficits are
+\(b=a_h+u\) and \(b'=a_h+u+v\).
+If \(a_h\ge0\), take \(u=0\) and \(v>0\) small enough that
+\(b'<b_h\). If \(a_h<0\), take \(u=\min(-a_h,(L-1)A)\).
+Then \(b\le0\) and \(b+A-d>0\), so one can choose
+\(0<v\le A-d\) with \(0<b'<b_h\).
+All these vectors are in the product support.
+On \([0,b_h]\) the minimizing nonnegative deficits are unique
+and each increases strictly with \(b\), by \eqref{eq:quantile}.
+For \(b\le0\) they vanish. Therefore the successive minima
+require \(v_i'>v_i\) despite zero new demand at \(i\).
+
+On some neighborhood of this word,
+\(\mathcal R_t+\mathcal R_{t+1}\ge\epsilon\) for some
+\(\epsilon>0\) whenever both splits are nonnegative.
+Otherwise a sequence approaching the word with sum tending to zero
+would have both earlier order coordinates tending to \(a_h\) by
+coercivity and uniqueness. The nonnegative splits are bounded
+by \eqref{eq:cost} and the linear tails of the losses. A limit
+would give the impossible pair of minima since \(v_i'\le v_i+D_i\).
+Let \(\alpha>0\) be the probability of that neighborhood.
+For an arbitrary policy \(\pi\), let \(\tau_{\rm in}\) be the
+entry time of its comparison policy \(\widetilde\pi\) from
+\eqref{eq:clip}. On \(\{\tau_{\rm in}\le t\}\) both comparison
+splits are nonnegative. Consequently
+\[
+ \E(\widetilde{\mathcal R}_t+\widetilde{\mathcal R}_{t+1})
+ \ge \epsilon\bigl(\alpha-\Prob(\tau_{\rm in}>t)\bigr).
+\]
+The tail tends to zero uniformly in \(\pi\) from the given start.
+Summing for \(L\le t\le T-2\) counts each term at most twice, so
+\[
+ \liminf_{T\to\infty}\frac{M_T(\pi)}T
+ \ge\liminf_{T\to\infty}\frac{M_T(\widetilde\pi)}T
+ \ge R_h(a_h)+\epsilon\alpha/2 .
+\]
+The same lower bound holds in physical time by \eqref{eq:sandwich}.
+\end{proof}
+
+A positive gap above \(R_h(a_h)\) leaves open whether a single
+target, with suitable dispatches and the option to skip, can attain
+\(g\).

@@ -1,0 +1,38 @@
+[opposite perturbation]
+negative proposed outflows 205
+order corrections 264
+pairs 72
+perturbed dates 3456
+residual top-ups 208
+small-step dates 1728
+small-step retail projections 101
+trims 64
+
+[coupling with variable orders]
+dates 7610
+empty comparator 258
+identical terminal states 762
+order bound active 424
+ordered starts 762
+split cuts 464
+split increases 815
+
+[coupling at fixed p]
+dates 7232
+empty comparator 258
+identical terminal states 762
+order bound active 0
+ordered starts 762
+split cuts 380
+split increases 807
+
+[clipping at LA]
+dates 324
+paths 36
+strict improvements 310
+
+[fixed-order comparison domain]
+comparisons through receipt 690
+truncated shifts 138
+zero first aggregate 138
+

@@ -1,0 +1,150 @@
+\begin{abstract}
+How many order-up-to levels does a warehouse need with irreversible
+shipments? We study periodic review with \(n\ge2\) retailers, divisible
+stock, backlogging, positive lead times and no setup or transit costs.
+The warehouse holding rate is at most each retailer's.
+Demands are independent across stores and dates. Each store's fixed
+atomless law has full support on a bounded interval starting at zero.
+We identify the highest warehouse rate at which one level attains
+the average cost of free reallocation. Under two interiority conditions
+we prove that just above this threshold a stationary optimum has
+a nondegenerate interval in the support of targets at positive orders.
+In that range every fixed list size entails a positive loss despite
+history-dependent selection, skips and optimized dispatches.
+If demands also have continuous strictly positive densities on their
+closed supports, the infimum excess cost for \(J\) levels has order
+\(J^{-2}\) in a possibly smaller right neighborhood.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A warehouse can dispatch stock from today's receipt to a retailer
+with backlogged demand or reserve it for other stores. Once it
+ships a unit, it cannot change the destination. Clark and Scarf \cite[\S4]{Clark} explain
+why this constraint can prevent a decomposition of the inventory
+problem across branches. It also raises a question about the order
+the warehouse places with its supplier. Even if the warehouse can
+change how it allocates stock each period, how many distinct
+inventory levels must it be able to order up to?
+
+We study a central controller that sees all inventories and can
+order every period without setup costs. Supplier orders and retail
+shipments have positive lead times. Stock in transit carries no
+charge. The controller minimizes long-run expected average holding
+and backlog costs. A target specifies
+the total inventory position just after a positive supplier order, including
+goods in transit and subtracting backlogs. With one fixed target
+the usual base-stock rule orders the difference whenever the
+position is below the target. We allow a controller with a list
+of targets to skip any order. It can choose a different target
+each period using the entire history, and can optimize the shipments
+to individual stores without a list restriction.
+
+We assume independent demands with time-invariant atomless laws,
+each supported on a full bounded interval starting at zero.
+Suppose the warehouse could freely reallocate stock already committed
+to stores, allowing negative dispatches as long as total dispatches
+do not exceed available stock. This balance relaxation gives a lower
+bound on cost.
+Among warehouse holding rates no greater than any retail holding
+rate, we identify the largest rate at which the physical system
+attains the bound (\cref{prop:balance}). Up to this threshold
+one fixed target suffices.
+
+Suppose the threshold lies strictly below all retail holding rates
+and, at the threshold, the relaxed retail positions remain strictly
+positive even after maximal demand over the supplier lead time.
+We prove that in an open interval immediately to the right of this
+threshold there is an optimal stationary law of inventory
+positions and decisions whose targets at positive orders have
+a nondegenerate interval in their support. Throughout this range, for
+every finite initial state and every fixed list size, the infimum
+cost over lists and policies exceeds the unrestricted optimum
+(\cref{thm:transition}).
+
+If both conditions hold and each demand also has a continuous
+strictly positive density on its closed support, we can quantify
+this loss. In a possibly smaller right neighborhood of the threshold,
+the infimum excess cost for at most \(J\) levels lies between
+positive multiples of \(J^{-2}\) for \(J\ge2\) (\cref{thm:rate}).
+We fix the number \(n\ge2\) of stores and allow different
+demand laws, costs and lead times. The constants may depend on the instance and the
+warehouse rate. The proof gives no explicit neighborhood width.
+
+\paragraph{Orders and allocation in earlier work.}
+Tan \cite[abstract]{Tan} reports a joint characterization of
+ordering and allocation policies for two facilities with periodic
+procurement, allocation each period, backlogging and no transshipment.
+Zipkin \cite[abstract]{Zipkin} studies imbalance and approximate
+ordering and allocation over a finite horizon.
+Do\u{g}ru \cite[Ch.~4, pp.~84, 112 and Fig.~4.6(b)]{Dogru}
+studies a discrete model that charges for holding stock in transit
+to retailers. In one example, two configurations of retail
+positions have the same aggregate position but yield optimal
+orders of two and three units. A cost gap for a given list size
+requires a comparison with every feasible choice of shipments, including
+choices that change the states visited in the long run.
+
+Do\u{g}ru, de Kok and van Houtum \cite[\S2, (3)--(4)]{News}
+obtain a cycle problem by removing the constraints against negative
+shipments. Their numerical study \cite[pp.~114--116]{Numerical}
+compares a relaxed bound with a feasible heuristic. Here we distinguish
+two possible costs of an irreversible shipment.
+It may prevent the controller from attaining the relaxed bound.
+Even after optimizing dispatches, the warehouse may also benefit
+from varying the position to which it orders. We compare the marginal
+value of a receipt following two histories with different retail
+commitments, then show why skipping cannot eliminate the loss.
+
+Gallego, \"Ozer and Zipkin \cite[abstract]{GOZ} report a heuristic
+that is asymptotically optimal as the number of retailers grows.
+Hu \cite[\S3, Theorem~1]{Hu} studies a related model with setup
+costs and a common backlog penalty. Suppose the penalty and all
+retail holding rates are at least the warehouse rate, and each
+retail setup cost is at most \(3/2\) times the supplier setup cost.
+Hu's first-in, first-out policy then costs at most \(5/2\) times
+the unrestricted nonanticipating optimum. We estimate the additive
+loss from restricting the number of targets at a fixed store count.
+
+\paragraph{Approximating the targets.}
+For a given compactly supported scalar distribution with a nonzero
+absolutely continuous component, the least mean squared distance
+to \(J\) points has order \(J^{-2}\) by Zador's theorem
+\cite[p.~128]{Graf}. In our problem the distribution of the target
+depends on the policy. Even on dates when the optimal policy orders,
+a competing controller may skip. Results on quantizing stationary
+controls such as \cite[\S IV, Theorem~4.2 in the preprint]{Saldi}
+use, among other hypotheses, Lipschitz continuity of the transition
+law in total variation. Changing the supplier order here while
+keeping shipments fixed moves a deterministic stock or pipeline
+coordinate. The successor laws have disjoint supports.
+
+We compare feasible trajectories on the same demands. By averaging
+two plans and delaying part of an order we bound the cost of a
+discrepancy in post-order positions. The same comparison controls
+how rapidly an optimal target can vary with one demand observation. This gives
+enough probability on an interval to bound the loss even with skips.
+For the upper bound we round targets on a grid and distribute the
+errors among warehouse stock and retail positions. Preserving zero
+orders, shipments and residual stocks permits a first-order cost
+comparison even when the warehouse is empty.
+
+\paragraph{Organization.}
+\Cref{sec:model} states the results. We derive the balance bound in
+\cref{sec:balance} and study the optimal decisions near its boundary
+in \cref{sec:feedback}. In the local regime above the threshold
+we consider a stationary optimum. \Cref{sec:receipts} rules out a
+constant inventory position after every ordering decision, including
+skips. \Cref{sec:support} locates variation on dates with positive
+orders and proves the strict loss for every finite list size.
+\Cref{sec:lower,sec:upper} bound the cost of restricting the targets.
+\Cref{sec:values} proves the average-cost and compactness results
+used in these arguments.
+
+\paragraph{Conventions and notation.}
+Time starts at zero. We write \(x^+=\max(x,0)\),
+\(x^-=\max(-x,0)\) and \(\one\) for a vector of ones or, with an
+event subscript, its indicator. Vector inequalities are componentwise.
+An empty sum is zero. A prime on a state denotes the next date.
+Supports are closed, and neighborhoods in a support are relative
+to it.

@@ -1,0 +1,249 @@
+\section{A lower bound for every list}\label{sec:lower}
+
+Assume the density hypothesis of \cref{thm:rate}. An interval in
+the support alone gives no rate for the cost of a finite list.
+We use the curvature of the retail losses twice. It controls the
+variation of the minimizing order along the segment in
+\cref{lem:word} and the cost of deviating from this order.
+
+\subsection{A comparison of two feasible plans}\label{sec:midpoint}
+
+Each \(G_i'\) is globally Lipschitz by \eqref{eq:quantile}, and
+\(G_i''\) on the interior of the support of \(Y_i\) equals
+\(H_i+P_i\) times its continuous positive convolution density.
+This uses \(\ell_i+1\ge2\). Thus on neighborhoods of the compact
+intervals in \cref{lem:reset} these second derivatives have a common
+positive lower bound. Put \(\tau(x)=\min(1,|x|)\). For \(y\)
+in the respective compact interval and \(z\in\R\),
+\begin{equation}\label{eq:curvature}
+ \frac{G_i(y)+G_i(z)}2-G_i((y+z)/2)
+                              \ge c_0\tau(y-z)^2
+\end{equation}
+for some \(c_0>0\). Local curvature gives the inequality near
+\(y\), and the left side is nondecreasing with distance on either
+ray from \(y\), by monotonicity of \(G_i'\).
+
+Run two reduced plans on the same demands, with future demands
+independent of the joint history through each decision.
+Superscripts \(1,2\) distinguish the plans, and \(\Delta\)
+denotes their difference. Take the first plan minimizing in
+\(\B_\delta\). For \(\kappa>0\)
+set
+\[
+ Z(t)=\one_{\{\max(q_t^1,q_t^2)\ge\kappa\}}\tau(\Delta p_t)^2 .
+\]
+When \(Z(t)>0\), the midpoint order is at least \(\kappa/2\),
+so we can defer part of it.
+
+\begin{lemma}\label[lemma]{lem:mid}
+There are positive constants \(c_\kappa,K_\kappa\) depending only
+on the instance and \(\kappa\) with the following properties.
+\begin{enumerate}
+\item If both plans minimize in \(\B_\delta\) from states \(s^1,s^2\),
+then at every \(t\)
+\begin{equation}\label{eq:mid}
+ c_\kappa\E Z(t)\le
+ \frac{V(s^1)+V(s^2)}2-V((s^1+s^2)/2).
+\end{equation}
+\item If both marginal processes are stationary with finite first
+moments and the second has cost \(g+D_*\), then
+\begin{equation}\label{eq:sum}
+ \limsup_{N\to\infty}\frac1N\sum_{t<N}\E Z(t)\le K_\kappa D_* .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The midpoint of the two flows is feasible from the midpoint
+state. For random starts we can sample the pair conditionally on
+the midpoint and simulate the two plans with common fresh demands.
+At date \(t+L\) the midpoint saving against the mean cost is at
+least \(c_0\sum_i\tau(\Delta v_{i,t+L})^2\) by
+\eqref{eq:curvature}. At date \(t\) defer
+\(\theta_t=\gamma_1 Z(t)\) of the midpoint order to \(t+1\),
+where \(0<\gamma_1\le\min(1/4,\kappa/2)\).
+We decide this before observing demand at \(t\).
+At \(t+L\) the original midpoint residual \(W^{\rm mid}_{t+L}\)
+is at least
+\[
+        \frac12\left|\sum_i\Delta v_{i,t+L}-\Delta p_t\right|
+\]
+by nonnegativity of both residuals and \eqref{eq:receipt}.
+To cover any shortfall, cut amounts \(\delta_i\ge0\) from the
+midpoint dispatches at receipt, in a fixed order, with
+\(\sum_i\delta_i=(\theta_t-W^{\rm mid}_{t+L})^+\).
+This is feasible since the original receipt included \(\theta_t\).
+Deferral raises \(b_{0,t+L}\) by \(\theta_t\), and the cuts raise
+the deficits by \(\delta_i\). With \(B=\max_i(P_i+h)\),
+\eqref{eq:cost} and \(\phi_i'\le P_i+h\) give
+\[
+ C^{\rm mod}_{t+L}-C^{\rm mid}_{t+L}
+ \le -h\theta_t+\sum_i(P_i+h)\delta_i
+ \le -h\theta_t+B\theta_t .
+\]
+
+If \(\sum_i|\Delta v_{i,t+L}|\le|\Delta p_t|/2\), the midpoint
+residual is at least \(|\Delta p_t|/4\ge\theta_t\).
+All cuts vanish and the saving is \(h\theta_t\).
+Otherwise
+\[
+          Z(t)\le 4n\sum_i\tau(\Delta v_{i,t+L})^2
+\]
+by Cauchy--Schwarz if all differences are below one in magnitude,
+and immediately otherwise. Choose \(4nB\gamma_1\le c_0\).
+Then the midpoint saving in \eqref{eq:curvature} covers the cost of
+the cuts. In either case the modified plan saves at least
+\(h\gamma_1 Z(t)\) against the mean on each path.
+
+At \(t+L+1\) the deferred receipt restores the missing
+\(\theta_t\), so stock exceeds the original midpoint stock by
+\(\sum_i\delta_i\). The predispatch deficits have increased by
+\(\delta_i\). Shipping these extra amounts restores the midpoint
+retail positions and warehouse residual, hence also the cost.
+The reduced states agree at \(t+L+2\). All operations use simulated
+plans and observed demands only.
+
+\partproof{1}
+Iterate \eqref{eq:bellman} through \(t+L+1\).
+Both original plans attain equality. For the modified plan from
+the midpoint start, the expected cost plus terminal \(V\) at
+\(t+L+2\) is at least
+\((t+L+2)g+V((s^1+s^2)/2)\). Its terminal state is the midpoint
+of the two original terminal states. Convexity of \(V\) therefore
+gives \eqref{eq:mid} with \(c_\kappa=h\gamma_1\).
+
+\partproof{2}
+For each residue class modulo \(L+2\), use all complete comparisons
+in that class in a horizon of \(N\) dates. Their time intervals
+are disjoint. The mean of the original expected costs is
+\(N(g+D_*/2)\). The lower limit of the modified cost per date
+is at least \(g\) by \cref{sec:occupation}, also for random
+reduced starts and plans depending on \(N\). Summing over the
+classes proves \eqref{eq:sum}, since at most \(L+1\) terms bounded
+by one are omitted. We can take \(K_\kappa=(L+2)/(2c_\kappa)\).
+No joint stationarity is needed.
+\end{proof}
+
+\subsection{How much mass is carried by an interval}\label{sec:mass}
+
+Run the minimizing process in stationarity, with order quantities
+\(q_t^*\), coordinates \(p_t^*\) and targets \(U-p_t^*\) when
+\(q_t^*>0\). Let \(\mathcal E_t\) denote the event that the block
+of \(m+k\) demands ending at date \(t-1\) lies in the rectangle of
+\cref{lem:word}. In particular \(q^*_{t-k},q^*_t\ge\kappa_0\)
+on \(\mathcal E_t\). The following estimate concerns the unnormalized
+measure on this event.
+
+\begin{lemma}\label[lemma]{lem:mass}
+For some \(c_1>0\) and every continuous nonnegative \(f\)
+on \([-LA,\bar p]\),
+\begin{equation}\label{eq:mass}
+ \E[\one_{\mathcal E_t}f(p_t^*)^2]\ \ge\
+                c_1\left(\int_I f(u)\,du\right)^2
+                      \qquad(t\ge m+k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \(P(x,y)\) on \([\alpha,\beta]\times Y\) as in
+\cref{lem:word}. Subdivide \([\alpha,\beta]\) into \(N\)
+equal intervals of length \(l\) with endpoints \(x_j\).
+We first show that
+\begin{equation}\label{eq:energy}
+ \int_Y\sum_{j=1}^N
+       \frac{|P(x_j,y)-P(x_{j-1},y)|^2}{l}\,dy\le K_2
+\end{equation}
+uniformly in \(N\). Fix the block up to the decision preceding
+observation of \(x\) and fix the other demands on that date.
+The successor \(s(x)\) is affine in \(x\) with bounded slope.
+Compare the minimizing plans from neighboring successors on
+common future demands, using \eqref{eq:mid} at the final order
+with \(\kappa=\kappa_0\). If there are later demands in the block,
+restrict the expectation to their rectangle. Conditional on the
+fixed coordinates, the joint density of these later demands is
+the product of their individual densities by independence.
+By the density hypothesis of \cref{thm:rate}, this product has a
+uniform positive lower bound on the rectangle. Both final orders
+are at least \(\kappa_0\) there.
+Since \(P\) is bounded, truncation by \(\tau\) loses at most a
+constant factor. Thus the integral of the squared increment over
+the remaining coordinates is at most a constant times
+\[
+ \frac{F(x_{j-1})+F(x_j)}2-F((x_{j-1}+x_j)/2),
+                    \qquad F(x)=V(s(x)).
+\]
+If there are no remaining demands the same bound holds directly.
+The function \(F\) is convex and uniformly Lipschitz. This
+midpoint difference divided by \(l\) is at most
+\((F'_-(x_j)-F'_+(x_{j-1}))/4\), by the secant bounds on
+the two halves. Summing telescopes to a uniform bound by
+monotonicity of the slopes. Integrating over the fixed coordinates
+gives \eqref{eq:energy}.
+
+Let \(P_N\) interpolate \(P(x_j,y)\) linearly in \(x\).
+For every \(y\), its endpoint values straddle \(I\), so
+\[
+ \int_\alpha^\beta f(P_N(x,y))|\partial_x P_N(x,y)|\,dx
+                                  \ge\int_I f(u)\,du .
+\]
+Integrate over \(Y\) and use Cauchy--Schwarz. By
+\eqref{eq:energy}, the integral of \(f(P_N)^2\) over the rectangle
+is at least \(|Y|^2(\int_I f)^2/K_2\), with \(|Y|\) its
+volume in the remaining coordinates. The interpolants converge
+uniformly to \(P\) by continuity on the compact rectangle.
+The joint demand density is bounded below there, proving
+\eqref{eq:mass}.
+\end{proof}
+
+Lebesgue measure restricted to \(I\) is therefore absolutely
+continuous with respect to the measure of \(p_t^*\) on
+\(\{q_t^*>0\}\). Indeed apply \eqref{eq:mass} to continuous
+functions decreasing to the indicator of any compact null set
+for the latter measure and use inner regularity. A purely singular
+measure could not dominate Lebesgue measure in this sense on
+a nondegenerate interval. Reflection under \(p\mapsto U-p\)
+therefore gives a nonzero absolutely continuous component of
+\(\Lambda_{\mu_*}\), as claimed in \cref{thm:rate}.
+
+\subsection{The cost of skipping an order}\label{sec:skip}
+
+Use the competing invariant law \(\mu\) obtained from lists
+approaching the infimum in the proof of \cref{thm:transition}.
+Write \(g_\mu=g+D_*\le g_J(\xi)\), with \(D_*\ge0\), and let
+\(\mathcal P\) be the finite limiting list entries in \(p\)
+coordinates. Thus \(|\mathcal P|\le J\) and \(p\in\mathcal P\)
+almost surely on \(\{q>0\}\) under \(\mu\).
+Since \(\E_\mu q=\E D>0\) by stationarity and \eqref{eq:update},
+\(\mathcal P\) is nonempty. Couple stationary realizations of
+\(\mu_*\) and \(\mu\) using common fresh demands.
+In \cref{lem:mid} take
+\(\kappa=\kappa_0/(4(k+1))\). For
+\(\delta_{\mathcal P}(x)=\min(1,\min_{a\in\mathcal P}|x-a|)\) we claim that on \(\mathcal E_t\)
+\begin{equation}\label{eq:skip}
+        \delta_{\mathcal P}(p_t^*)^2\le K_3\sum_{j=t-k}^t Z(j)
+\end{equation}
+with \(K_3\) independent of the list.
+
+Write \(z_j=p_j-p_j^*\) for the difference between the competing
+and minimizing plans. Since
+\(z_j=z_{j-1}+q_j^*-q_j\) for \(j\ge1\), we have two possibilities
+at date \(t\). If \(q_t>0\), then \(p_t\in\mathcal P\) and
+\(\delta_{\mathcal P}(p_t^*)^2\le Z(t)\).
+Otherwise \(z_t=z_{t-1}+q_t^*\).
+Again \(Z(t)\) suffices up to a fixed factor if
+\(|z_t|\ge\kappa_0/2\). If not, \(z_{t-1}\le-\kappa_0/2\).
+Take the last \(j<t\) at which at least one order was at least
+\(\kappa\). Such a \(j\ge t-k\) exists by \cref{lem:word}.
+Between \(j\) and \(t-1\) each increment of \(z\) is a difference
+of two orders below \(\kappa\), so \(z_j\le-\kappa_0/4\).
+This proves \eqref{eq:skip}.
+
+Intervals of radius \(\min(1,|I|/4)/J\) about the levels in \(\mathcal P\)
+cover at most half of \(I\). Thus
+\(\int_I\delta_{\mathcal P}(x)\,dx\ge c_2/J\) for a constant \(c_2>0\).
+Applying \eqref{eq:mass} to \(\delta_{\mathcal P}\), averaging
+\eqref{eq:skip} over time and using \eqref{eq:sum}, we get
+\[
+    c_1 c_2^2 J^{-2}\le K_3(k+1)K_\kappa D_* .
+\]
+This proves the lower bound in \eqref{eq:rate}.

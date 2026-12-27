@@ -1,0 +1,252 @@
+\section{A feasible grid of targets}\label{sec:upper}
+
+For the upper bound in \eqref{eq:rate} retain the density assumption
+of \cref{thm:rate}. Rounding the targets alone can leave too little
+stock for the planned dispatches. We allocate the errors so as to
+preserve every zero flow of a minimizing plan.
+This permits a comparison in the opposite direction for the
+linear part of the cost.
+
+\subsection{How the errors reach the stores}\label{sec:grid}
+
+For \(J\ge2\) let \(\mathcal G\) be the grid of \(J\) equally
+spaced points of \([-LA,\bar p]\) in the coordinate \(p\),
+including both endpoints. The spacing is
+\(\Delta=(\bar p+LA)/(J-1)\). To enter \(\B_\delta\) from any
+physical start, wait with no action until all old receipts are
+in, \(\br\ge0\) and \(b_{L-1}\ge-LA\). For \(L+1\) decisions
+choose \(p=-LA\) and leave total deficit \(b_0^+\) in any
+feasible nonnegative split. After the first \(L\) shifts
+\(b_j\le-jA\), so the last split is zero. The next state has
+\(\br=\D\) from the last demand and belongs to \(\B_\delta\).
+The wait has a geometric tail in blocks, so the expected entry
+cost is finite. This procedure uses only a grid endpoint.
+
+Restart time at entry and simulate the minimizing reference
+policy from that state on the actual demands. Hats denote the
+grid policy. We round \(p_t\) up subject to the constraint
+\(\widehat p_t\le\widehat b_{L-1,t}\) and preserve zero orders
+by setting
+\[
+ \widehat p_t=
+ \begin{cases}
+   \min\{\widehat b_{L-1,t},\min\{u\in\mathcal G:u\ge p_t\}\},
+       & q_t>0,\\
+   \widehat b_{L-1,t}, & q_t=0 .
+ \end{cases}
+\]
+The inner minimum exists by \eqref{eq:bounds}. With \(e_j=0\)
+for \(j<0\), we have
+\begin{equation}\label{eq:grid}
+ 0\le e_t=\widehat p_t-p_t\le\Delta,\qquad
+ \widehat q_t=q_t+e_{t-1}-e_t .
+\end{equation}
+Indeed \(\widehat b_{L-1,t}=p_t+q_t+e_{t-1}\) by induction.
+At a zero reference order the error persists. Whenever
+\(\widehat p_t=\widehat b_{L-1,t}\), the actual order is zero.
+Thus \(\widehat q_t>0\) implies \(\widehat p_t\in\mathcal G\).
+
+For the differences in physical positions let \(d_{i,-1}=0\)
+for \(0\le i\le n\) and set
+\[
+ d_{0,t}=W_t-\widehat W_t,\qquad
+ d_{i,t}=y_{i,t}-\widehat y_{i,t}\quad(1\le i\le n).
+\]
+Conservation and \eqref{eq:grid} give
+\begin{align}
+ \sum_{i=0}^n d_{i,t}&=e_{t-L},\qquad
+ \widehat\sigma_{i,t}=\sigma_{i,t}+d_{i,t-1}-d_{i,t}
+                                      \quad(i\ge1),\label{eq:errors}\\
+ w_t-\widehat w_t&=d_{0,t-1}+e_{t-L}-e_{t-L-1}.\label{eq:incoming}
+\end{align}
+In particular, \(\sum_{i=0}^n|d_{i,t}|=2\nu_t+e_{t-L}\)
+for \(\nu_t=\sum_{i=0}^n d_{i,t}^-\). We choose the dispatches
+to control this negative part. Regard the residual and the
+\(n\) dispatches as \(n+1\) nonnegative outflows.
+We compare the smallest reference shipment with \(\rho\) from
+\cref{lem:reset}.
+
+\paragraph{Case \(\min_i\sigma_{i,t}<\rho\).}
+Put \(x=w_t-\widehat w_t\).
+If \(x\ge0\), cut \(x\) from positive reference outflows in
+a fixed order. This is feasible since \(x\le w_t\).
+If \(x<0\), add \(-x\) to the first positive outflow.
+There is such an outflow because \(w_t=0\) implies
+\(\widehat w_t=0\). Indeed both the preceding residual and
+the incoming quantity would be zero and these zeros are
+preserved, starting with identical initial stock and pipeline.
+The rule preserves all zero outflows. By \eqref{eq:incoming},
+\[
+ \nu_t\le\sum_{i=1}^n d_{i,t-1}^-+x^-\le \nu_{t-1}+\Delta .
+\]
+
+\paragraph{Case \(\min_i\sigma_{i,t}\ge\rho\).}
+Choose the differences with sum \(e_{t-L}\) and upper bounds
+\[
+ d_{0,t}\le W_t,\qquad
+ d_{i,t}\le\sigma_{i,t}+d_{i,t-1}\quad(i\ge1).
+\]
+Take equality at negative bounds. Distribute the remaining
+nonnegative total in a fixed order up to the nonnegative bounds.
+Their capacity suffices since the sum of all signed bounds
+minus \(e_{t-L}\) is \(\widehat w_t\) by
+\eqref{eq:errors}--\eqref{eq:incoming}. In particular \(d_{0,t}=0\)
+if \(W_t=0\). All actual outflows are feasible, and
+\begin{equation}\label{eq:decrease}
+ \nu_t=\sum_{i=1}^n(\sigma_{i,t}+d_{i,t-1})^-
+                              \le (\nu_{t-1}-\rho)^+ .
+\end{equation}
+Both rules are adapted and keep every zero order, dispatch and
+residual equal to zero.
+
+By \cref{lem:reset}, \eqref{eq:decrease} holds whenever the
+preceding demand lies in \(\mathcal U\), an event of probability
+\(\pi>0\) independently across dates. Choose an integer \(m_0\)
+with \(\pi m_0>1-\pi\). For \(\Delta\le\rho/m_0\), \(\nu_t/\Delta\)
+is dominated by the process
+\(\Xi_0=1,\ \Xi_t=(\Xi_{t-1}+\zeta_t)^+\), where for \(t\ge1\)
+we take \(\zeta_t=-m_0\) if \(\D_{t-1}\in\mathcal U\) and \(1\)
+otherwise. For small \(\lambda>0\)
+we have \(a=\E\exp(\lambda \zeta_t)<1\), so
+\[
+         \E\exp(\lambda \Xi_t)\le1+a\,\E\exp(\lambda \Xi_{t-1}).
+\]
+It follows that \(\sup_t\E\Xi_t^2<\infty\). Thus
+\begin{equation}\label{eq:second}
+     \sup_t\E\left[\left(\sum_{i=0}^n|d_{i,t}|\right)^2\right]
+                                         \le K_4\Delta^2 .
+\end{equation}
+
+\subsection{The linear part of the cost}\label{sec:linear}
+
+For a finite horizon \(N\ge1\) consider the linear term of
+the grid policy's excess cost,
+\begin{equation}\label{eq:linear}
+  L_N=\sum_{t<N}
+     \left[-h d_{0,t}-\sum_i G_i'(y_{i,t})d_{i,t}\right].
+\end{equation}
+We bound its expectation in terms of the discrepancies at the
+terminal date.
+
+\begin{lemma}\label[lemma]{lem:linear}
+For every \(N\ge1\) and \(J\ge2\), if the two plans start
+together in \(\B_\delta\),
+\[
+  \E L_N\le K_5\,\E\left[
+            \sum_{i=1}^n |d_{i,N-1}|+
+                  \sum_{j=0}^{L-1}|e_{N-L+j}|\right],
+\]
+where \(K_5\) is independent of \(N\) and \(J\).
+\end{lemma}
+
+\begin{proof}
+We construct a perturbation for fixed \(N\) and compare terminal
+values before taking a directional limit. We simulate both
+plans and extrapolate from the grid plan through the reference
+plan. For any reference flow \(u\)
+(order, dispatch or residual) propose
+\(u^\lambda=u-\lambda(\widehat u-u)\) for \(\lambda>0\).
+These proposals satisfy all linear conservation equalities on
+the common demands. They need not be nonnegative on every history
+for any one \(\lambda\).
+
+\step{1}{A feasible perturbation}
+At each date replace a negative proposed order by zero.
+Take the positive parts of all proposed outflows. If their sum
+exceeds the stock actually available to the perturbed system,
+trim the excess in a fixed order. If their sum is smaller, add
+the difference to the residual. This gives adapted physical
+decisions. Write \(C_t^\lambda\) for the shifted cost of this
+repaired physical plan and \(\bv_t^\lambda,\bb_t^\lambda\)
+for its deficits and warehouse coordinates.
+
+For each fixed demand history all proposals are feasible for
+sufficiently small \(\lambda>0\). Indeed there are only finitely
+many flows, every reference zero remains zero in the grid plan,
+and every positive reference flow admits such a perturbation.
+Thus eventually on that history the repairs are unnecessary
+and the realized flows are precisely the proposals. Moreover
+for fixed \(N\) every resulting difference from the reference
+is bounded by \(K_N\lambda\) uniformly in the history.
+Both simulated plans are bounded through \(N\) by bounded demand,
+\eqref{eq:bounds}, \eqref{eq:grid} and \(\nu_t\le \nu_{t-1}+\Delta\).
+Taking positive parts preserves the bound on proposed differences.
+The total size of the outflow adjustment is at most the stock
+difference plus the sum of the absolute outflow differences before
+adjustment. Induction using the pipeline shifts and stock balances
+gives the uniform bound, including the retail positions.
+
+\step{2}{Comparison with terminal value}
+The repaired plan may have negative deficits. Apply \eqref{eq:clip}
+from the common reduced start. The comparison plan has
+\(\widetilde\bv_t^\lambda=(\bv_t^\lambda)^+\) componentwise,
+the same \(\bb_t^\lambda\) and total shifted cost
+\(\widetilde C_t^\lambda\le C_t^\lambda\) at each date.
+Write \(\widetilde s_N^\lambda\) for its terminal state.
+Iterating \eqref{eq:bellman} over \(N\) decisions gives
+\[
+ \E\left[\sum_{t<N} C_t+V(s_N)\right]
+ =Ng+V(s_0)
+ \le\E\left[\sum_{t<N}\widetilde C_t^\lambda+
+                         V(\widetilde s_N^\lambda)\right].
+\]
+Using the upper bound \(C_t^\lambda\) before differentiating gives
+\begin{equation}\label{eq:reverse}
+ 0\le \E\left[\sum_{t<N}(C_t^\lambda-C_t)
+          +V(\widetilde s_N^\lambda)-V(s_N)\right].
+\end{equation}
+Since the reference deficits are nonnegative,
+\begin{equation}\label{eq:terminal}
+ \norm{\widetilde s_N^\lambda-s_N}_1
+ \le \norm{\bv_{N-1}^\lambda-\bv_{N-1}}_1+
+                       \norm{\bb_N^\lambda-\bb_N}_1 .
+\end{equation}
+For fixed \(N\), the perturbed reduced terminal states lie in
+a unit neighborhood of \(\B_\delta\) for all sufficiently small
+\(\lambda\), by Step~1. Use a Lipschitz constant \(K_5\)
+for \(V\) on that bounded neighborhood, the same for every \(N\).
+
+Divide \eqref{eq:reverse} by \(\lambda\) and bound the last
+difference above by \(K_5\) times the terminal distance.
+On each history, once the proposals need no repair, the linear
+updates \eqref{eq:update} from the common start give
+\[
+ W_t^\lambda-W_t=\lambda d_{0,t},\qquad
+ \bv_t^\lambda-\bv_t=-\lambda(d_{i,t})_{i=1}^n,\qquad
+ b_{j,N}^\lambda-b_{j,N}=-\lambda e_{N-L+j}.
+\]
+Hence the cost sum divided by \(\lambda\) tends to \(-L_N\),
+and the right side of \eqref{eq:terminal} divided by \(\lambda\)
+tends to
+\(\sum_{i=1}^n|d_{i,N-1}|+\sum_{j=0}^{L-1}|e_{N-L+j}|\).
+Step~1 gives domination at this fixed horizon, proving the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:rate}]
+Suppose first that the grid spacing satisfies
+\(\Delta\le\rho/m_0\). Applying Cauchy--Schwarz in
+\cref{lem:linear} and using \eqref{eq:second} and \eqref{eq:grid}
+gives
+\[
+ \E L_N\le K_5(\sqrt{K_4}+L)\Delta=K_7\Delta .
+\]
+The Lipschitz derivatives of \(G_i\) then give
+\[
+ \E\sum_{t<N}(\widehat C_t-C_t)
+ \le \E L_N + K_6\sum_{t<N}\E\sum_{i=1}^n d_{i,t}^2
+ \le K_7\Delta+K_6 K_4 N\Delta^2 .
+\]
+The reference expected cost differs from \(Ng\) by a uniformly
+bounded amount by \eqref{eq:bellman} on \(\B_\delta\).
+These estimates hold conditionally on the entry state, with
+constants independent of it. Applying them to the remaining
+horizon after entry, adding the finite expected entry cost and
+dividing by the full horizon gives an upper average at most
+\(g+K_6K_4\Delta^2\). The same holds in physical time by
+\eqref{eq:sandwich}. For the finitely many \(J\ge2\) with
+\(\Delta>\rho/m_0\), the policy at level \(U-a_0\) used in
+\eqref{eq:localize} gives cost \(R_h(a_0)\), so increasing
+the constant suffices. Since
+\(\Delta\le2(\bar p+LA)/J\), this proves the upper bound in
+\eqref{eq:rate} and completes the proof.
+\end{proof}

@@ -1,0 +1,282 @@
+\section{Optimal actions near the critical rate}\label{sec:feedback}
+
+At \(h_L\) the relaxed optimum can be implemented after any initial
+commitments have passed. We use this fact to identify the minimizing
+orders even during the transient. The resulting control of nearby
+orders will keep the retail positions in a range of strict convexity.
+
+\subsection{Average cost and limits of feasible policies}\label{sec:equations}
+
+We need optimality in the reduced model and a lower bound for
+arbitrary physical policies. In \cref{sec:values} we bound the
+order coordinate by comparing costs when the order arrives,
+since placing it incurs no immediate charge.
+
+\begin{lemma}\label[lemma]{lem:value}
+There is a nonnegative convex function \(V\), Lipschitz on bounded
+sets, such that
+\begin{equation}\label{eq:bellman}
+       g+V(s)=\min_{\bv,p}\{C+\E V(s')\}
+\end{equation}
+over the reduced actions in \eqref{eq:constraints}.
+A measurable minimizing selector exists. Every minimizing action
+satisfies, for finite constants \(\bar p>0\) and \(M_R\),
+\begin{equation}\label{eq:bounds}
+ \min(b_{L-1},-LA)\le p\le \bar p,\qquad
+ \sum_i v_i\le M_R\quad\text{if }\norm{\bb}_\infty\le R .
+\end{equation}
+The constants, the bounds on \(V\) and its Lipschitz constants on
+bounded sets can be taken uniform as \(h\) ranges over a compact
+subinterval of \((0,H_{\min})\). Each minimizing selector attains
+\(g\) from every reduced state.
+
+Every invariant law of finite first moment has cost at least \(g\).
+Such a minimizing law exists and every invariant law of cost \(g\)
+and finite first moment uses minimizing actions almost surely.
+Fix a finite physical start \(\xi\). Let policies \(\pi_k\)
+and horizons \(T_k\to\infty\) satisfy
+\(N_{T_k}^{\pi_k}(\xi)/T_k\to c<\infty\).
+For the comparison policies \(\widetilde\pi_k\) in \eqref{eq:clip},
+the expected occupation measures of \cref{sec:occupation} have a
+subsequence converging weakly to a reduced invariant law \(\mu\)
+of finite first moment and cost \(g_\mu\le c\).
+\end{lemma}
+
+For use below we describe the compact set supplied by
+\eqref{eq:bounds}. Let \(\K\) consist of the feasible reduced
+states satisfying
+\begin{equation}\label{eq:box}
+  b_{L-1}\ge-LA,\qquad b_j\le \bar p+(L-j)A,\qquad
+  r_i\le R_0 .
+\end{equation}
+Choose \(R_0>\max(M_{\bar p+LA},\bar p+LA)+A\). The set is invariant
+under all minimizing actions. Every such trajectory enters it
+almost surely. Indeed, while \(b_{L-1}<-LA\), orders vanish
+and this coordinate grows by total demand. Once it is at least
+\(-LA\), the warehouse bounds hold after \(L\) more shifts, and
+the retail bounds one date later. Thus every invariant law attaining
+\(g\) as in \cref{lem:value} is supported there. We choose the
+same box for rates near \(h_L\) under \eqref{eq:interior}.
+
+\subsection{The limiting decision at the threshold}\label{sec:limit}
+
+We assume \eqref{eq:interior} from here through \cref{sec:upper}.
+Since \(h_L<H_{\min}\),
+\(B_L(h_L)=0\). By \eqref{eq:sign} the unique minimizer of
+\(R_{h_L}\) is \(a_0\). Write
+\(\bl^0_h(b)\) for the static vector of minimizing nonnegative
+deficits in \eqref{eq:scalar} whenever unique, with
+\(\bl^0_h(b)=0\) for \(b\le0\). By \eqref{eq:quantile} and
+\eqref{eq:interior}, for \(h\) near \(h_L\) and \(0<b\le d+\delta\)
+with small \(\delta>0\) it has components
+\begin{equation}\label{eq:static}
+ l^0_{h,i}(b)=U_i-u_i(G'(U-b))\in(0,U_i).
+\end{equation}
+These components are continuous in \((h,b)\). For fixed \(h\)
+they are nondecreasing in \(b\) by \eqref{eq:static} and hence
+\(1\)-Lipschitz in \(b\) since they sum to \(b^+\).
+
+\begin{lemma}\label[lemma]{lem:limit}
+On \(\K\), as \(h\to h_L\), every minimizing order coordinate
+in \eqref{eq:bellman} converges uniformly to
+\(p^0(s)=\min(b_{L-1},a_0)\). If the starting states converge in \(\K\) to a state satisfying
+\begin{equation}\label{eq:band0}
+ b_j\le d-jA\quad(0\le j<L),\qquad r_i\ge b_0\quad(1\le i\le n),
+\end{equation}
+then every sequence of minimizing splits converges to
+\(\bl^0_{h_L}(b_0)\) at this limit state.
+\end{lemma}
+
+\begin{proof}
+We first construct a relative value at the threshold and then
+compare it with all limits from nearby rates.
+
+\step{1}{A finite dispatch problem}
+At \(h=h_L\), let \(F(s)\) be the minimum expected total cost
+of the first \(L\) dates. It is continuous by finite-horizon
+minimization as in \cref{sec:span}. Orders placed on those dates
+arrive too late to affect the feasible dispatches. Write \(R=R_{h_L}\),
+\(R_*=R(a_0)\), and set
+\[
+ \psi(x)=\E\sum_{j\ge0}
+     [R(\min(a_0,x+X_j))-R_*],\qquad
+ V^0(s)=F(s)+\psi(b_{L-1}).
+\]
+The series has locally uniform geometric tails by waiting for
+sufficient cumulative demand. Thus \(\psi\) is continuous and
+nonincreasing and vanishes on \([a_0,\infty)\). Conditioning on
+the first demand gives
+\[
+ \psi(x)=\min_{p\le x}\{R(p)-R_*+\E\psi(p+D)\}.
+\]
+The minimizer is uniquely \(\min(x,a_0)\) since \(R\) decreases
+strictly up to \(a_0\) and has a unique minimum.
+
+In \(C+\E F(s')\) the first \(L\) dates cost at least \(F(s)\)
+in expectation. The expected cost on the remaining date is at least \(R(p)\) by
+\eqref{eq:receipt}. For \(p\le a_0\), a static minimizing split
+at receipt fits after any earlier decisions by \eqref{eq:fit}.
+Hence
+\[
+ C+\E V^0(s')\ge F(s)+R(p)+\E\psi(p+D)\ge R_*+V^0(s).
+\]
+Use \(p^0(s)\), an optimal \(L\)-date dispatch plan and then the
+static split at receipt to attain both bounds. Thus \(V^0\)
+solves \eqref{eq:bellman} at gain \(R_*\) with unique order
+\(p^0(s)\). At \eqref{eq:band0}, the current static split fits, and for \(1\le j<L\) one has
+\(b_j+\sum_{k=0}^{j-1}D(k)\le D_{i,j-1}\) for every \(i\).
+All subsequent static splits through \(L-1\) therefore fit
+regardless of the current split. This proves uniqueness of the
+first split there.
+
+\step{2}{A common state for extrema of the difference}
+The minimizers for \(V^0\) also preserve \(\K\). Their first split
+minimizes the \(L\)-date problem, where we can clip all splits
+componentwise at \(\bar p+LA\). This preserves each total constraint
+and the next caps by \eqref{eq:update}. Any strict clipping at the
+first date saves cost. The order and split bounds now give
+invariance by \eqref{eq:box}.
+
+Along any sequence of rates tending to \(h_L\), take a subsequence
+with convergent gains and \(V\) converging uniformly on \(\K\)
+to \(V^1\), using \cref{lem:value}. The limit satisfies the
+Bellman equation with its limiting gain, restricting to actions
+whose successors lie in \(\K\) on the whole demand support.
+Indeed the feasible graph in deficit coordinates is independent
+of \(h\). Each such action gives the limiting inequality by
+continuity. Converging subsequences of minimizing pairs give
+equality, also when the starting states converge.
+
+At a maximum of \(V^1-V^0\), testing an action minimizing for
+\(V^0\) gives a limiting gain at most \(R_*\). At a minimum
+use an action minimizing for \(V^1\) to obtain the reverse
+inequality. Equality implies that at the maximum every \(V^0\)
+minimizer preserves that maximum. At the minimum every \(V^1\)
+minimizer also minimizes for \(V^0\) and preserves the minimum.
+These statements hold for every demand in the support by
+continuity.
+
+In both cases repeat the endpoint vector \(\A\).
+After the first date \(b_{L-1}\ge-LA+A>a_0\), so each subsequent
+\(p=a_0\). After \(L\) further dates \(b_j=d-jA\) and
+\(r_i\ge A_i\ge d\). The next split is unique by
+\eqref{eq:band0}, and one more common demand gives the same state
+in both cases. Thus the maximum and minimum agree. Every limiting
+minimizer is consequently a minimizer for \(V^0\).
+Compactness and continuity of \(p^0\) give uniform convergence
+of the orders.
+\end{proof}
+
+\subsection{Unique actions and a common demand history}\label{sec:reset}
+
+Define \(\B_\delta\) as the subset of \(\K\) with
+\begin{equation}\label{eq:band}
+ b_j\le d-jA+\delta\quad(0\le j<L),\qquad r_i\ge b_0-\delta .
+\end{equation}
+We include the individual inequalities because the total stock
+alone does not determine which shipments remain possible.
+
+\begin{lemma}\label[lemma]{lem:reset}
+For sufficiently small fixed \(\delta>0\) and \(h\) sufficiently
+near \(h_L\), minimizing trajectories starting in \(\K\) enter
+\(\B_\delta\) within \(L\) dates and stay there.
+On \(\B_\delta\) there is a unique minimizing action, continuous
+in \(s\), with every \(y_i\) in a compact subinterval of
+\((0,(\ell_i+1)A_i)\). There is an open rectangle \(\mathcal U\)
+of interior demand vectors and an integer \(m\) such that each
+word in \(\mathcal U^m\) sends every start in \(\B_\delta\)
+to the same state for that word. The next order is positive.
+From any state in \(\B_\delta\) a single demand in
+\(\mathcal U\) ensures that each shipment at the next decision
+exceeds a fixed \(\rho>0\).
+\end{lemma}
+
+\begin{proof}
+We use strict convexity for the actions and intermediate demand
+totals for the common state.
+
+\step{1}{Entry and the range of retail positions}
+By \cref{lem:limit} we may require
+\begin{equation}\label{eq:near}
+             |p-\min(b_{L-1},a_0)|<\delta
+\end{equation}
+on \(\K\). In particular \(p\le a_0+\delta\). Within \(L\)
+dates each \(b_j\) is a past \(p\) plus \(L-j\) totals.
+This gives \eqref{eq:band} since
+\(b_0\le d+\delta-A+D\le D_i+\delta\) using the most recent
+demand, and \(r_i\ge D_i\). For a start already in
+\(\B_\delta\), the same bounds hold after one shift by
+\(b_j\le d-jA+\delta\) and \(p\le a_0+\delta\).
+
+For small \(\delta\) and \(h\) close enough, all minimizing splits
+on \(\B_\delta\) have \(v_i<U_i\) bounded away from \(U_i\).
+Otherwise a sequence with \(\delta\downarrow0,\ h\to h_L\)
+has a limit satisfying \eqref{eq:band0}, contrary to
+\cref{lem:limit} and \eqref{eq:static}. Also \(y_i\le U_i\)
+stays strictly below the upper support endpoint of \(Y_i\) by
+\(h_L<H_{\min}\). At \(b_0\le0\) the limiting split is zero,
+so for any \(\rho>0\) we can require \(v_i<\rho\) there by
+choosing \(\delta\) small and \(h\) close enough to \(h_L\).
+
+\step{2}{Uniqueness}
+From the same state follow two minimizing actions by minimizing
+controls through date \(L\) on common demands. Their midpoint
+trajectory is feasible. Both plans attain the minimum expected
+sum of the \(L+1\) costs plus the terminal value \(V\).
+By convexity of \(V\) and strict convexity of the retail losses
+on the indicated intervals, all postshipment positions agree
+almost surely at every one of these dates. Hence the dispatches
+agree as well. If the initial orders differ by \(x>0\), the
+plan with the larger order has residual at least \(x\) at date
+\(L\). Deferring \(x\) of its first order by one date preserves
+all dispatches by simulation almost surely. On any exceptional
+history with insufficient stock the controller can trim the
+dispatches to fit. The state at \(L+1\) is unchanged almost
+surely, with expected saving \(hx\), a contradiction. Uniqueness and the
+closed graph of minimizing pairs on the compact set give continuity.
+
+\step{3}{Agreement after intermediate demands}
+Choose an open rectangle \(\mathcal U\) with closure in the
+interior of the demand support and all totals in
+\([w_1,w_2]\subset(0,A-d)\). Choose \(\rho>0\) so that all
+components exceed \(2\rho\) there.
+Take \(3\delta<\min(w_1,A-d-w_2)\) and require \(v_i<\rho\)
+at \(b_0\le0\) in Step~1. After each demand in \(\mathcal U\),
+\[
+ b_j\le d-(j+1)A+\delta+w_2<-jA,\qquad r_i>2\rho .
+\]
+This proves the shipment assertion. While below \(a_0\) the
+last coordinate grows by at least \(w_1-\delta\). One step
+after reaching \(a_0\) it stays above \(a_0+2\delta\) during
+the repetitions. The number of steps needed is uniformly bounded
+since \(b_{L-1}\ge-LA\).
+
+At any two states now reached, the minimizing first actions are
+feasible at either start. The caps exceed \(2\rho\), the splits
+are below \(\rho\) and \(p\le a_0+\delta\).
+For the next \(L\) decisions the required totals are nonpositive
+even at maximal demands, since \(b_j+jA\le0\).
+Thus we can copy an optimal plan of length \(L\) from either start
+at the other, using the same \((\bv,p)\) on every demand history.
+After one step the individual caps and order bounds agree, and
+after \(L\) steps the states agree. For starts \(s,\widetilde s\)
+the only differences in cost are the terms in \(-hb_0\) in
+\eqref{eq:cost}. Copying a minimizing plan from \(\widetilde s\)
+to \(s\) in the \(L\)-step form of \eqref{eq:bellman} thus gives
+\[
+ V(s)-V(\widetilde s)\le -h\sum_{j=0}^{L-1}(b_j-\widetilde b_j).
+\]
+Interchanging the starts gives equality, so the copied plan also
+attains the minimum. Its first action therefore minimizes at both
+starts, and the first actions agree by uniqueness. Repeating this
+argument for \(L\) further common demands
+in \(\mathcal U\) gives the asserted common state. Its order is
+positive by \eqref{eq:near}.
+\end{proof}
+
+Every minimizing invariant law in \cref{lem:value} is now supported
+on \(\B_\delta\). Two such stationary processes driven by the same
+demands agree forever after the first block in \(\mathcal U^m\).
+The block has positive probability on independent disjoint trials.
+Thus the invariant state laws coincide, and the actions are unique
+there. This proves the uniqueness assertion in \cref{thm:transition}.

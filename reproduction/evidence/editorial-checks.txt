@@ -1,0 +1,8 @@
+Declaration SHA-256 (paragraph only) 810de9a3bba48a445db2223d8901e9c556a05f2eab92339f8806b618e21860bd
+paper/warehouse-targets.pdf    byline on 1, exact declaration on 38 after whitespace normalization
+supplement/lead-time.pdf    byline on 1, exact declaration on 3 after whitespace normalization
+Section 5.2    120 full windows, 3 with empty tail
+Section 8.1    2080 inputs, 416 reference skips, 1342 positive actual orders
+               220 off-grid suppressions, 102 cap ties at positive reference orders
+Supplement     20 rational quotients on the printed quadratic branch, z > 0
+Finite identity checks only. No historical programs run.
