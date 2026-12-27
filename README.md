@@ -101,6 +101,14 @@ bash tools/build.sh
 
 The paper and supplement contain analytical proofs. The independently reproducible finite checks concern specified algebraic identities and examples; they do not replace the optimal-control or asymptotic arguments.
 
+## Lean formalization
+
+[![Lean formal verification](https://github.com/h-lu/warehouse-order-targets-continuum/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/warehouse-order-targets-continuum/actions/workflows/lean.yml)
+
+The [Lean project](formalization/README.md) contains closed proofs of all four selected principal results: Proposition 3.1, Theorems 2.3–2.4 and Supplement Proposition 1. Its 127 checked proof roots include 106 supporting propositions, four assembly implications, eleven groups and two aggregate results. The local proofs use only the three standard Lean axioms. The pinned protected verification runs through GitHub Actions; the badge reflects its actual status.
+
+The original Lean development is licensed under [Apache-2.0](formalization/LICENSE). The article and supplement remain CC BY 4.0.
+
 ## Citation, disclosure and license
 
 Haibo Lu, *From one warehouse order target to a continuum* (2026), Shanghai Institute of Technology.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OWMR.proposition_3_1",
+    "OWMR.theorem_2_3",
+    "OWMR.theorem_2_4",
+    "OWMR.supplement_proposition_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

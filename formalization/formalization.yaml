@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: From one warehouse order target to a continuum
+  description: >-
+    Formalizes Proposition 3.1 and Theorems 2.3–2.4 in the article, and
+    Proposition 1 in the lead-time supplement. Four principal proofs and
+    123 supporting, assembly, group and aggregate proofs have completed local verification.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+  - title: From one warehouse order target to a continuum
+    authors: [Haibo Lu]
+    type: paper
+    location: https://github.com/h-lu/warehouse-order-targets-continuum/blob/302c2d4caf7c0e75490ee20e8376bf59665c3f8c/reproduction/paper/warehouse-targets.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: Article, 39 pages; Proposition 3.1 and Theorems 2.3 and 2.4.
+  - title: The critical holding rate for long supplier lead times
+    authors: [Haibo Lu]
+    type: paper
+    location: https://github.com/h-lu/warehouse-order-targets-continuum/blob/302c2d4caf7c0e75490ee20e8376bf59665c3f8c/reproduction/supplement/lead-time.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: Supplement, 4 pages; Proposition 1.
+classification:
+  arxiv: [math.OC]
+  msc2020: [90B05, 90C40]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: Lean 4.36.0, Lake and pinned Mathlib.
+  notes: AI-assisted formalization, semantic review and proof development.
+status:
+  scope: Four principal declarations in Solution; 123 additional verified proof roots.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: OWMR.proposition_3_1
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: OWMR.theorem_2_3
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: OWMR.theorem_2_4
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: OWMR.supplement_proposition_1
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: The rate is written as additive inequalities for extended-real costs.
+review:
+  status: Local proof verification completed
+  notes: >-
+    Independent semantic review of the frozen statements, followed by local
+    clean compilation, exact type comparison, and Lean checker, NanoDa and local
+    con-ron replays. The remote pinned protected verification is separately recorded by CI.

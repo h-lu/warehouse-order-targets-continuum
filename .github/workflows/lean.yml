@@ -1,0 +1,21 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: owmr20261227
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/comparator.json","formalization_metadata_path":"formalization/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
