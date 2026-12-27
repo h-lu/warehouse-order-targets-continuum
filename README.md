@@ -115,4 +115,4 @@ Haibo Lu, *From one warehouse order target to a continuum* (2026), Shanghai Inst
 
 OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
 
-The article and supplement, including their LaTeX sources, are licensed under [CC BY 4.0](LICENSE.md). Referenced and separately credited materials retain their existing rights. No separate software license is implied.
+The article and supplement, including their LaTeX sources, are licensed under [CC BY 4.0](PAPER-LICENSE.md). Referenced and separately credited materials retain their existing rights. The original Lean code is separately licensed under Apache-2.0; see [license scope](LICENSE-SCOPE.md). Existing scientific verification scripts retain their original terms.
