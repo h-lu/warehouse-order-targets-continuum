@@ -1,5 +1,9 @@
 # From one warehouse order target to a continuum
 
+[![Lean formal verification](https://github.com/h-lu/warehouse-order-targets-continuum/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/warehouse-order-targets-continuum/actions/runs/52109655093)
+
+**Formalization scope:** Proposition 3.1, Theorems 2.3–2.4 and Supplement Proposition 1: four selected principal results passed official verification. [official run](https://github.com/h-lu/warehouse-order-targets-continuum/actions/runs/52109655093).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (PDF, 39 pages)](reproduction/paper/warehouse-targets.pdf) · [Lead-time supplement (PDF, 4 pages)](reproduction/supplement/lead-time.pdf) · [Download the source and reproducibility package](artifacts/warehouse-order-targets.tar.gz)
@@ -103,7 +107,7 @@ The paper and supplement contain analytical proofs. The independently reproducib
 
 ## Lean formalization
 
-[![Lean formal verification](https://github.com/h-lu/warehouse-order-targets-continuum/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/warehouse-order-targets-continuum/actions/workflows/lean.yml)
+
 
 The [Lean project](formalization/README.md) contains closed proofs of all four selected principal results: Proposition 3.1, Theorems 2.3–2.4 and Supplement Proposition 1. Its 127 checked proof roots include 106 supporting propositions, four assembly implications, eleven groups and two aggregate results. The local proofs use only the three standard Lean axioms. The pinned protected verification runs through GitHub Actions; the badge reflects its actual status.
 
